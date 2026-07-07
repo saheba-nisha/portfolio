@@ -1,0 +1,1850 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Projects | Saheba Nisha{% endblock %}
+
+{% block content %}
+
+<style>
+
+/*==============================
+        PROJECT HERO
+===============================*/
+
+.project-hero{
+
+    position:relative;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:120px 8%;
+
+    overflow:hidden;
+
+}
+
+/* Background */
+
+.project-hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:700px;
+
+    height:700px;
+
+    background:radial-gradient(circle,#00d4ff25,transparent 70%);
+
+    top:-220px;
+
+    right:-180px;
+
+    animation:float1 8s ease-in-out infinite;
+
+}
+
+.project-hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+
+    height:600px;
+
+    background:radial-gradient(circle,#7c3aed20,transparent 70%);
+
+    bottom:-250px;
+
+    left:-180px;
+
+    animation:float2 10s ease-in-out infinite;
+
+}
+
+@keyframes float1{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(40px);
+
+}
+
+}
+
+@keyframes float2{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-40px);
+
+}
+
+}
+
+/*==============================
+        CONTENT
+===============================*/
+
+.hero-container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:1.2fr .8fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+.project-tag{
+
+    display:inline-block;
+
+    padding:10px 24px;
+
+    background:rgba(0,212,255,.1);
+
+    color:#00d4ff;
+
+    border:1px solid rgba(0,212,255,.3);
+
+    border-radius:30px;
+
+    letter-spacing:2px;
+
+    margin-bottom:25px;
+
+}
+
+.hero-title{
+
+    font-size:68px;
+
+    line-height:1.15;
+
+    font-family:'Outfit',sans-serif;
+
+    margin-bottom:25px;
+
+}
+
+.hero-title span{
+
+    color:#00d4ff;
+
+}
+
+.hero-description{
+
+    font-size:18px;
+
+    line-height:2;
+
+    color:#cbd5e1;
+
+    max-width:720px;
+
+    margin-bottom:40px;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+/*==============================
+        STATS
+===============================*/
+
+.hero-right{
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.stats-box{
+
+    width:100%;
+
+    max-width:430px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:28px;
+
+    padding:35px;
+
+}
+
+.stats-title{
+
+    font-size:28px;
+
+    margin-bottom:30px;
+
+}
+
+.stats-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+.stat-card{
+
+background:rgba(255,255,255,.04);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+padding:25px;
+
+text-align:center;
+
+transition:.4s;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-8px);
+
+border-color:#00d4ff;
+
+box-shadow:0 12px 30px rgba(0,212,255,.15);
+
+}
+
+.stat-card h2{
+
+font-size:48px;
+
+color:#00d4ff;
+
+font-family:'Outfit',sans-serif;
+
+margin-bottom:10px;
+
+}
+
+.stat-card p{
+
+color:#cbd5e1;
+
+}
+
+/*==============================
+        SCROLL
+===============================*/
+
+.scroll-down{
+
+position:absolute;
+
+bottom:40px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:14px;
+
+letter-spacing:2px;
+
+color:#94a3b8;
+
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translate(-50%,0);
+
+}
+
+50%{
+
+transform:translate(-50%,12px);
+
+}
+
+}
+
+/*==============================
+        RESPONSIVE
+===============================*/
+
+@media(max-width:992px){
+
+.hero-container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.hero-description{
+
+margin:auto auto 40px;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+.hero-title{
+
+font-size:48px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.hero-title{
+
+font-size:38px;
+
+}
+
+.stats-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/*==============================
+     FEATURED PROJECT
+==============================*/
+
+.featured-project{
+
+padding:100px 8%;
+
+}
+
+.section-heading{
+
+text-align:center;
+
+max-width:850px;
+
+margin:auto;
+
+margin-bottom:70px;
+
+}
+
+.section-heading span{
+
+color:#00d4ff;
+
+letter-spacing:2px;
+
+font-weight:600;
+
+}
+
+.section-heading h2{
+
+font-size:48px;
+
+margin:20px 0;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.section-heading p{
+
+color:#cbd5e1;
+
+line-height:2;
+
+}
+
+.featured-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:30px;
+
+overflow:hidden;
+
+backdrop-filter:blur(18px);
+
+transition:.4s;
+
+}
+
+.featured-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 20px 50px rgba(0,212,255,.15);
+
+}
+
+/* IMAGE */
+
+.featured-image{
+
+position:relative;
+
+height:500px;
+
+overflow:hidden;
+
+}
+
+.featured-image img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:.8s;
+
+display:block;
+
+}
+
+.featured-card:hover img{
+
+transform:scale(1.08);
+
+}
+
+.image-overlay{
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+top:0;
+
+bottom:0;
+
+background:linear-gradient(to top,
+rgba(0,0,0,.85),
+rgba(0,0,0,.1));
+
+display:flex;
+
+align-items:flex-end;
+
+padding:40px;
+
+}
+
+.overlay-content h3{
+
+font-size:36px;
+
+color:#fff;
+
+margin-bottom:10px;
+
+}
+
+.overlay-content p{
+
+color:#ddd;
+
+}
+
+/* CONTENT */
+
+.featured-content{
+
+padding:50px;
+
+}
+
+.status-row{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-bottom:25px;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+}
+
+.completed{
+
+color:#22c55e;
+
+font-weight:600;
+
+}
+
+.duration{
+
+color:#94a3b8;
+
+}
+
+.featured-content h3{
+
+font-size:34px;
+
+margin-bottom:20px;
+
+}
+
+.featured-content p{
+
+line-height:2;
+
+color:#cbd5e1;
+
+margin-bottom:30px;
+
+}
+
+.tech-stack{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin-bottom:35px;
+
+}
+
+.tech-stack span{
+
+padding:10px 18px;
+
+border-radius:30px;
+
+background:rgba(0,212,255,.1);
+
+border:1px solid rgba(0,212,255,.25);
+
+color:#00d4ff;
+
+transition:.3s;
+
+}
+
+.tech-stack span:hover{
+
+background:#00d4ff;
+
+color:#111;
+
+}
+
+.features{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:18px;
+
+margin-bottom:40px;
+
+}
+
+.feature{
+
+background:rgba(255,255,255,.04);
+
+padding:18px;
+
+border-radius:15px;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.3s;
+
+}
+
+.feature:hover{
+
+transform:translateY(-5px);
+
+border-color:#00d4ff;
+
+}
+
+.project-links{
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+@media(max-width:992px){
+
+.featured-image{
+
+height:320px;
+
+}
+
+.overlay-content h3{
+
+font-size:26px;
+
+}
+
+.featured-content{
+
+padding:30px;
+
+}
+
+.section-heading h2{
+
+font-size:36px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.featured-image{
+
+height:220px;
+
+}
+
+.project-links{
+
+flex-direction:column;
+
+}
+
+.project-links .btn{
+
+width:100%;
+
+text-align:center;
+
+}
+
+}
+
+/*=========================
+      OTHER PROJECTS
+=========================*/
+
+.projects-section{
+
+padding:120px 8%;
+
+}
+
+.projects-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+gap:35px;
+
+margin-top:60px;
+
+}
+
+.project-item{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:25px;
+
+overflow:hidden;
+
+backdrop-filter:blur(18px);
+
+transition:.4s;
+
+}
+
+.project-item:hover{
+
+transform:translateY(-12px);
+
+border-color:#00d4ff;
+
+box-shadow:0 20px 45px rgba(0,212,255,.18);
+
+}
+
+.project-thumb{
+
+height:240px;
+
+overflow:hidden;
+
+}
+
+.project-thumb img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:.7s;
+
+display:block;
+
+}
+
+.project-item:hover img{
+
+transform:scale(1.08);
+
+}
+
+.project-body{
+
+padding:30px;
+
+}
+
+.project-body h3{
+
+font-size:28px;
+
+margin-bottom:18px;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.project-body p{
+
+line-height:1.9;
+
+color:#cbd5e1;
+
+margin-bottom:25px;
+
+}
+
+.project-tags{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:12px;
+
+margin-bottom:30px;
+
+}
+
+.project-tags span{
+
+padding:8px 18px;
+
+background:rgba(0,212,255,.12);
+
+color:#00d4ff;
+
+border-radius:25px;
+
+font-size:14px;
+
+transition:.3s;
+
+}
+
+.project-tags span:hover{
+
+background:#00d4ff;
+
+color:#08111f;
+
+}
+
+.card-buttons{
+
+display:flex;
+
+gap:15px;
+
+}
+
+/*=========================
+      TECHNOLOGY
+=========================*/
+
+.technology-section{
+
+padding:120px 8%;
+
+}
+
+.technology-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+gap:25px;
+
+margin-top:60px;
+
+}
+
+.tech-card{
+
+padding:30px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:600;
+
+transition:.35s;
+
+backdrop-filter:blur(10px);
+
+}
+
+.tech-card:hover{
+
+background:#00d4ff;
+
+color:#111827;
+
+transform:translateY(-8px);
+
+box-shadow:0 15px 30px rgba(0,212,255,.2);
+
+}
+
+@media(max-width:768px){
+
+.card-buttons{
+
+flex-direction:column;
+
+}
+
+.card-buttons .btn{
+
+width:100%;
+
+text-align:center;
+
+}
+
+.project-thumb{
+
+height:200px;
+
+}
+
+}
+
+/*==================================
+      DEVELOPMENT PROCESS
+==================================*/
+
+.process-section{
+
+padding:120px 8%;
+
+}
+
+.process-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+margin-top:60px;
+
+}
+
+.process-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+padding:35px;
+
+border-radius:22px;
+
+text-align:center;
+
+transition:.4s;
+
+backdrop-filter:blur(12px);
+
+}
+
+.process-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 15px 35px rgba(0,212,255,.15);
+
+}
+
+.process-number{
+
+width:70px;
+
+height:70px;
+
+margin:auto;
+
+margin-bottom:25px;
+
+border-radius:50%;
+
+background:#00d4ff;
+
+color:#08111f;
+
+font-size:26px;
+
+font-weight:bold;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.process-card h3{
+
+margin-bottom:15px;
+
+font-size:26px;
+
+}
+
+.process-card p{
+
+line-height:1.9;
+
+color:#cbd5e1;
+
+}
+
+/*==================================
+          COUNTERS
+==================================*/
+
+.project-counter-section{
+
+padding:120px 8%;
+
+}
+
+.counter-box{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:30px;
+
+}
+
+.counter-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+padding:40px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.4s;
+
+}
+
+.counter-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+}
+
+.counter-card h2{
+
+font-size:58px;
+
+color:#00d4ff;
+
+font-family:'Outfit',sans-serif;
+
+margin-bottom:15px;
+
+}
+
+.counter-card p{
+
+color:#cbd5e1;
+
+}
+
+/*==================================
+              CTA
+==================================*/
+
+.projects-cta{
+
+margin:120px 8%;
+
+padding:80px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+text-align:center;
+
+backdrop-filter:blur(18px);
+
+}
+
+.projects-cta h2{
+
+font-size:48px;
+
+margin-bottom:25px;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.projects-cta p{
+
+max-width:800px;
+
+margin:auto;
+
+line-height:2;
+
+color:#cbd5e1;
+
+margin-bottom:40px;
+
+}
+
+@media(max-width:768px){
+
+.projects-cta{
+
+padding:50px 25px;
+
+}
+
+.projects-cta h2{
+
+font-size:34px;
+
+}
+
+}
+</style>
+
+<section class="project-hero">
+
+<div class="hero-container">
+
+<div class="hero-left">
+
+<div class="project-tag">
+
+MY PROJECTS
+
+</div>
+
+<h1 class="hero-title">
+
+Crafting Modern <span>Web Applications</span>
+
+</h1>
+
+<p class="hero-description">
+
+Every project represents my passion for solving real-world problems through clean code, modern design, and scalable backend development. My work focuses on building responsive, secure, and user-friendly applications using Python, Django, HTML, CSS, SQL, and REST APIs.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#" class="btn btn-primary">
+
+View GitHub
+
+</a>
+
+<a href="{% static 'resume/resume.pdf' %}" download class="btn btn-outline">
+
+Download Resume
+
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="stats-box">
+
+<h3 class="stats-title">
+
+Project Highlights
+
+</h3>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h2 class="counter" data-target="4">0</h2>
+
+<p>Projects</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 class="counter" data-target="10">0</h2>
+
+<p>Technologies</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 class="counter" data-target="1">0</h2>
+
+<p>Internship</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 class="counter" data-target="100">0</h2>
+
+<p>Passion</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="scroll-down">
+
+SCROLL ↓
+
+</div>
+
+</section>
+
+<!-- =========================
+     FEATURED PROJECT
+========================= -->
+
+<section class="featured-project">
+
+    <div class="section-heading">
+
+        <span>FEATURED WORK</span>
+
+        <h2>Courier & Parcel Tracking System</h2>
+
+        <p>
+            A complete courier management platform developed using Python and Django
+            with parcel booking, live tracking, role-based authentication,
+            REST API integration, and an intuitive dashboard.
+        </p>
+
+    </div>
+
+    <div class="featured-card">
+
+        <!-- Screenshot -->
+
+        <div class="featured-image">
+
+            <img src="{% static 'images/projects/courier.png' %}" alt="Courier Project">
+
+            <div class="image-overlay">
+
+                <div class="overlay-content">
+
+                    <h3>Courier & Parcel Tracking System</h3>
+
+                    <p>Python • Django • REST API</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Content -->
+
+        <div class="featured-content">
+
+            <div class="status-row">
+
+                <span class="status completed">
+
+                    ● Completed
+
+                </span>
+
+                <span class="duration">
+
+                    Academic Project
+
+                </span>
+
+            </div>
+
+            <h3>
+
+                Smart Parcel Management Platform
+
+            </h3>
+
+            <p>
+
+                This web application simplifies parcel booking, shipment tracking,
+                delivery updates, customer management, and administrative tasks.
+                Customers can monitor their parcels in real time, while administrators
+                manage deliveries through a secure dashboard.
+
+            </p>
+
+            <div class="tech-stack">
+
+                <span>Python</span>
+
+                <span>Django</span>
+
+                <span>HTML5</span>
+
+                <span>CSS3</span>
+
+                <span>Bootstrap</span>
+
+                <span>SQLite</span>
+
+                <span>REST API</span>
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+
+                    ✔ Secure Authentication
+
+                </div>
+
+                <div class="feature">
+
+                    ✔ Live Parcel Tracking
+
+                </div>
+
+                <div class="feature">
+
+                    ✔ Admin Dashboard
+
+                </div>
+
+                <div class="feature">
+
+                    ✔ Customer Dashboard
+
+                </div>
+
+                <div class="feature">
+
+                    ✔ REST API
+
+                </div>
+
+                <div class="feature">
+
+                    ✔ Responsive Design
+
+                </div>
+
+            </div>
+
+            <div class="project-links">
+
+                <a href="#" class="btn btn-primary">
+
+                    GitHub
+
+                </a>
+
+                <a href="#" class="btn btn-outline">
+
+                    Live Demo
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+            OTHER PROJECTS
+====================================== -->
+
+<section class="projects-section">
+
+    <div class="section-heading">
+
+        <span>MY WORK</span>
+
+        <h2>More Projects</h2>
+
+        <p>
+            These projects helped me strengthen my knowledge of full-stack
+            development, database design, authentication, and responsive UI.
+        </p>
+
+    </div>
+
+    <div class="projects-grid">
+
+        <!-- Project 1 -->
+
+        <div class="project-item">
+
+            <div class="project-thumb">
+
+                <img src="{% static 'images/projects/food.png' %}" alt="Food Ordering">
+
+            </div>
+
+            <div class="project-body">
+
+                <h3>Online Food Ordering System</h3>
+
+                <p>
+
+                    Responsive food ordering platform where customers can browse
+                    menus, place orders, and manage their purchases through a
+                    user-friendly interface.
+
+                </p>
+
+                <div class="project-tags">
+
+                    <span>Python</span>
+
+                    <span>Django</span>
+
+                    <span>HTML</span>
+
+                    <span>CSS</span>
+
+                    <span>SQLite</span>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a href="#" class="btn btn-primary">
+
+                        GitHub
+
+                    </a>
+
+                    <a href="#" class="btn btn-outline">
+
+                        Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Project 2 -->
+
+        <div class="project-item">
+
+            <div class="project-thumb">
+
+                <img src="{% static 'images/projects/placement.png' %}" alt="Placement">
+
+            </div>
+
+            <div class="project-body">
+
+                <h3>Placement Management System</h3>
+
+                <p>
+
+                    A complete recruitment portal connecting students,
+                    companies, and administrators with job applications,
+                    placement drives, and interview management.
+
+                </p>
+
+                <div class="project-tags">
+
+                    <span>Python</span>
+
+                    <span>Django</span>
+
+                    <span>Bootstrap</span>
+
+                    <span>SQLite</span>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a href="#" class="btn btn-primary">
+
+                        GitHub
+
+                    </a>
+
+                    <a href="#" class="btn btn-outline">
+
+                        Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Project 3 -->
+
+        <div class="project-item">
+
+            <div class="project-thumb">
+
+                <img src="{% static 'images/projects/hospital.png' %}" alt="Hospital">
+
+            </div>
+
+            <div class="project-body">
+
+                <h3>Hospital Management System</h3>
+
+                <p>
+
+                    Hospital management platform that simplifies patient records,
+                    appointment scheduling, doctor management, billing, and
+                    administrative operations.
+
+                </p>
+
+                <div class="project-tags">
+
+                    <span>Python</span>
+
+                    <span>Django</span>
+
+                    <span>HTML</span>
+
+                    <span>CSS</span>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a href="#" class="btn btn-primary">
+
+                        GitHub
+
+                    </a>
+
+                    <a href="#" class="btn btn-outline">
+
+                        Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+            TECHNOLOGIES
+====================================== -->
+
+<section class="technology-section">
+
+    <div class="section-heading">
+
+        <span>TECH STACK</span>
+
+        <h2>Technologies I Use</h2>
+
+    </div>
+
+    <div class="technology-grid">
+
+        <div class="tech-card">🐍 Python</div>
+
+        <div class="tech-card">🎯 Django</div>
+
+        <div class="tech-card">🌐 HTML5</div>
+
+        <div class="tech-card">🎨 CSS3</div>
+
+        <div class="tech-card">🗄 SQLite</div>
+
+        <div class="tech-card">💾 MySQL</div>
+
+        <div class="tech-card">🔗 REST API</div>
+
+        <div class="tech-card">🐙 GitHub</div>
+
+        <div class="tech-card">🅱 Bootstrap</div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+        DEVELOPMENT PROCESS
+========================================= -->
+
+<section class="process-section">
+
+    <div class="section-heading">
+
+        <span>WORKFLOW</span>
+
+        <h2>My Development Process</h2>
+
+        <p>
+            Every project follows a structured approach to ensure clean,
+            scalable, and high-quality software.
+        </p>
+
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Research</h3>
+            <p>Understanding requirements and planning the application architecture.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>Design</h3>
+            <p>Creating responsive, attractive, and user-friendly interfaces.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Development</h3>
+            <p>Building secure backend logic and integrating frontend with Django.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">04</div>
+            <h3>Testing</h3>
+            <p>Fixing bugs, optimizing performance, and ensuring reliability.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+        PROJECT STATISTICS
+========================================= -->
+
+<section class="project-counter-section">
+
+    <div class="counter-box">
+
+        <div class="counter-card">
+
+            <h2 class="counter" data-target="4">0</h2>
+
+            <p>Projects Completed</p>
+
+        </div>
+
+        <div class="counter-card">
+
+            <h2 class="counter" data-target="10">0</h2>
+
+            <p>Technologies</p>
+
+        </div>
+
+        <div class="counter-card">
+
+            <h2 class="counter" data-target="1">0</h2>
+
+            <p>Internship</p>
+
+        </div>
+
+        <div class="counter-card">
+
+            <h2 class="counter" data-target="100">0</h2>
+
+            <p>Dedication</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+        CALL TO ACTION
+========================================= -->
+
+<section class="projects-cta">
+
+    <h2>
+
+        Let's Build Something Amazing Together
+
+    </h2>
+
+    <p>
+
+        I'm passionate about developing modern web applications using
+        Python and Django. I'm always eager to learn new technologies,
+        collaborate on innovative projects, and contribute to meaningful
+        software solutions.
+
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="{% url 'contact' %}" class="btn btn-primary">
+
+            Contact Me
+
+        </a>
+
+        <a href="{% static 'resume/resume.pdf' %}" download class="btn btn-outline">
+
+            Download Resume
+
+        </a>
+
+    </div>
+
+</section>
+
+<script>
+
+/*==========================
+      COUNTER
+===========================*/
+
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.dataset.target;
+
+const current=+counter.innerText;
+
+const increment=Math.ceil(target/35);
+
+if(current<target){
+
+counter.innerText=current+increment;
+
+setTimeout(update,40);
+
+}else{
+
+counter.innerText=target+"+";
+
+}
+
+};
+
+update();
+
+});
+
+/*==========================
+    SCROLL REVEAL
+===========================*/
+
+const reveals=document.querySelectorAll(
+'.process-card,.counter-card,.project-item,.featured-card,.tech-card'
+);
+
+function reveal(){
+
+const trigger=window.innerHeight-100;
+
+reveals.forEach(item=>{
+
+const top=item.getBoundingClientRect().top;
+
+if(top<trigger){
+
+item.style.opacity="1";
+
+item.style.transform="translateY(0)";
+
+}
+
+});
+
+}
+
+reveals.forEach(item=>{
+
+item.style.opacity="0";
+
+item.style.transform="translateY(50px)";
+
+item.style.transition=".8s ease";
+
+});
+
+window.addEventListener("scroll",reveal);
+
+reveal();
+
+</script>
+
+{% endblock %}

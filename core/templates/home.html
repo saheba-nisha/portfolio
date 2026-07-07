@@ -1,0 +1,1117 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Saheba Nisha{% endblock %}
+
+{% block content %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .hero {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 40px 8%;
+        gap: 60px;
+        position: relative;
+    }
+
+    .hero-left {
+        flex: 1;
+    }
+
+    .hero-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+
+    .subtitle {
+
+        color: #00d4ff;
+        font-size: 20px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .hero h1 {
+
+        font-size: 65px;
+        line-height: 1.2;
+        margin-bottom: 15px;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .hero h1 span {
+
+        color: #00d4ff;
+
+    }
+
+    .typing {
+
+        font-size: 30px;
+        font-weight: 600;
+        color: #ff4ecd;
+        height: 45px;
+        margin-bottom: 25px;
+
+    }
+
+    .hero p {
+
+        color: #cbd5e1;
+        line-height: 1.9;
+        font-size: 17px;
+        margin-bottom: 35px;
+        max-width: 650px;
+
+    }
+
+    .buttons {
+
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+
+    }
+
+    .btn {
+
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .4s;
+
+    }
+
+    .btn-primary {
+
+        background: linear-gradient(45deg, #00d4ff, #7c3aed);
+        color: white;
+
+    }
+
+    .btn-primary:hover {
+
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 212, 255, .3);
+
+    }
+
+    .btn-outline {
+
+        border: 2px solid #00d4ff;
+        color: #00d4ff;
+
+    }
+
+    .btn-outline:hover {
+
+        background: #00d4ff;
+        color: #111;
+
+    }
+
+    .hero-card {
+
+        width: 480px;
+        height: 480px;
+
+        border-radius: 30px;
+
+        background: rgba(255, 255, 255, .05);
+
+        backdrop-filter: blur(20px);
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+
+        animation: float 4s ease-in-out infinite;
+
+    }
+
+    .hero-card::before {
+
+        content: '';
+
+        position: absolute;
+
+        width: 150px;
+        height: 150px;
+
+        background: #00d4ff;
+
+        filter: blur(120px);
+
+        top: -40px;
+        right: -30px;
+
+        opacity: .35;
+
+    }
+
+    .hero-card::after {
+
+        content: '';
+
+        position: absolute;
+
+        width: 150px;
+        height: 150px;
+
+        background: #7c3aed;
+
+        filter: blur(120px);
+
+        bottom: -40px;
+        left: -30px;
+
+        opacity: .35;
+
+    }
+
+    .hero-card img {
+
+        width: 85%;
+        animation: updown 4s infinite ease-in-out;
+
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+
+            transform: translateY(0);
+
+        }
+
+        50% {
+
+            transform: translateY(-12px);
+
+        }
+
+    }
+
+    @keyframes updown {
+
+        0%,
+        100% {
+
+            transform: translateY(0);
+
+        }
+
+        50% {
+
+            transform: translateY(-15px);
+
+        }
+
+    }
+
+    /* floating cards */
+
+    .tech-card {
+
+        position: absolute;
+
+        padding: 12px 18px;
+
+        background: #111827;
+
+        border-radius: 12px;
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        font-size: 15px;
+
+        font-weight: 600;
+
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+
+        animation: move 4s infinite;
+
+    }
+
+    .card1 {
+
+        top: 60px;
+        left: -20px;
+
+    }
+
+    .card2 {
+
+        bottom: 70px;
+        right: -25px;
+
+        animation-delay: 1.5s;
+
+    }
+
+    .card3 {
+
+        top: 210px;
+        right: -45px;
+
+        animation-delay: 2.5s;
+
+    }
+
+    @keyframes move {
+
+        50% {
+
+            transform: translateY(-12px);
+
+        }
+
+    }
+
+    .stats {
+
+        display: grid;
+
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 30px;
+
+        padding: 80px 8%;
+
+    }
+
+    .stat {
+
+        background: rgba(255, 255, 255, .05);
+
+        border-radius: 20px;
+
+        padding: 40px;
+
+        text-align: center;
+
+        transition: .4s;
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+    }
+
+    .stat:hover {
+
+        transform: translateY(-8px);
+
+    }
+
+    .stat h2 {
+
+        font-size: 42px;
+
+        color: #00d4ff;
+
+        margin-bottom: 10px;
+
+    }
+
+    .stat p {
+
+        color: #cbd5e1;
+
+    }
+
+    @media(max-width:1100px) {
+
+        .hero {
+
+            flex-direction: column-reverse;
+            text-align: center;
+
+        }
+
+        .buttons {
+
+            justify-content: center;
+
+        }
+
+        .hero-card {
+
+            width: 350px;
+            height: 350px;
+
+        }
+
+        .stats {
+
+            grid-template-columns: repeat(2, 1fr);
+
+        }
+
+    }
+
+    @media(max-width:700px) {
+
+        .hero h1 {
+
+            font-size: 45px;
+
+        }
+
+        .typing {
+
+            font-size: 24px;
+
+        }
+
+        .stats {
+
+            grid-template-columns: 1fr;
+
+        }
+
+        .hero-card {
+
+            width: 300px;
+            height: 300px;
+
+        }
+
+    }
+
+    .section-heading {
+
+        font-size: 40px;
+
+        margin-bottom: 50px;
+
+        text-align: center;
+
+        color: #fff;
+
+        font-family: 'Outfit', sans-serif;
+
+    }
+
+    .about-preview,
+    .skills-home,
+    .featured-projects,
+    .why,
+    .cta {
+
+        padding: 100px 8%;
+
+    }
+
+    .about-content {
+
+        display: grid;
+
+        grid-template-columns: 2fr 1fr;
+
+        gap: 50px;
+
+        align-items: center;
+
+    }
+
+    .about-box {
+
+        background: rgba(255, 255, 255, .05);
+
+        padding: 35px;
+
+        border-radius: 20px;
+
+    }
+
+    .about-box ul {
+
+        list-style: none;
+
+        line-height: 2.2;
+
+    }
+
+    .skill-grid,
+    .project-grid,
+    .why-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+        gap: 25px;
+
+        margin-top: 40px;
+
+    }
+
+    .skill-card,
+    .project-card,
+    .why-card {
+
+        background: rgba(255, 255, 255, .05);
+
+        padding: 35px;
+
+        border-radius: 20px;
+
+        transition: .4s;
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+    }
+
+    .skill-card:hover,
+    .project-card:hover,
+    .why-card:hover {
+
+        transform: translateY(-10px);
+
+        border-color: #00d4ff;
+
+    }
+
+    .skill-card {
+
+        text-align: center;
+
+        font-size: 22px;
+
+        font-weight: 600;
+
+    }
+
+    .project-card h3,
+    .why-card h3 {
+
+        margin-bottom: 15px;
+
+        color: #00d4ff;
+
+    }
+
+    .cta {
+
+        text-align: center;
+
+        background: rgba(255, 255, 255, .05);
+
+        margin: 100px 8%;
+
+        border-radius: 25px;
+
+    }
+
+    .cta h2 {
+
+        font-size: 45px;
+
+        margin-bottom: 20px;
+
+    }
+
+    @media(max-width:900px) {
+
+        .about-content {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+</style>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="subtitle">
+
+            WELCOME TO MY PORTFOLIO
+
+        </div>
+
+        <h1>
+
+            Hi, I'm <span>Saheba Nisha</span>
+
+        </h1>
+
+        <div class="typing">
+
+            <span id="typing"></span>
+
+        </div>
+
+        <p>
+
+            I'm an MCA student and Python Full Stack Developer passionate about building modern, secure and
+            user-friendly web applications using Django, Python, HTML, CSS. I enjoy transforming ideas
+            into real-world web solutions with clean design and efficient functionality.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="/projects/" class="btn btn-primary">
+
+                View Projects
+
+            </a>
+
+            <a href="{% url 'hire_me' %}" class="btn">
+    Hire Me
+</a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="hero-card">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/6062/6062646.png" alt="Developer">
+
+            <div class="tech-card card1">
+
+                🐍 Python
+
+            </div>
+
+            <div class="tech-card card2">
+
+                ⚡ Django
+
+            </div>
+
+            <div class="tech-card card3">
+
+                💻 Full Stack
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+
+        <h2 class="counter" data-target="4">0</h2>
+
+        <p>Major Projects</p>
+
+    </div>
+
+    <div class="stat">
+
+        <h2 class="counter" data-target="10">0</h2>
+
+        <p>Technologies</p>
+
+    </div>
+
+    <div class="stat">
+
+        <h2 class="counter" data-target="5">0</h2>
+
+        <p>Certificates</p>
+
+    </div>
+
+    <div class="stat">
+
+        <h2 class="counter" data-target="1">0</h2>
+
+        <p>Internship</p>
+
+    </div>
+
+</section>
+<!-- ================= ABOUT PREVIEW ================= -->
+
+<section class="about-preview">
+
+    <div class="about-content">
+
+        <div class="about-text">
+
+            <h2 class="section-heading">About Me</h2>
+
+            <p>
+
+                I'm <strong>Saheba Nisha</strong>, an MCA student and aspiring Python Full Stack Developer with hands-on
+                experience in developing responsive web applications using Django. I enjoy solving real-world problems
+                through clean, efficient, and user-friendly software.
+
+            </p>
+
+            <p>
+
+                Currently pursuing a Full Stack Python Internship where I'm gaining practical experience in Django, REST
+                APIs, authentication systems, CRUD operations, and responsive web development.
+
+            </p>
+
+            <a href="/about/" class="btn btn-primary">
+
+                Know More
+
+            </a>
+
+        </div>
+
+        <div class="about-box">
+
+            <h3>Current Focus</h3>
+
+            <ul>
+
+                <li>✔ Django Development</li>
+
+                <li>✔ REST API</li>
+
+                <li>✔ Python Backend</li>
+
+                <li>✔ Responsive UI</li>
+
+                <li>✔ SQL & Database</li>
+
+                <li>✔ Deployment</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SKILLS ================= -->
+
+<section class="skills-home">
+
+    <h2 class="section-heading">
+
+        Tech Stack
+
+    </h2>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">🐍 Python</div>
+
+        <div class="skill-card">⚡ Django</div>
+
+        <div class="skill-card">🌐 HTML5</div>
+
+        <div class="skill-card">🎨 CSS3</div>
+
+        <div class="skill-card">💻 JavaScript</div>
+
+        <div class="skill-card">🗄 MySQL</div>
+
+        <div class="skill-card">🛢 SQLite</div>
+
+        <div class="skill-card">🔗 REST API</div>
+
+        <div class="skill-card">🧠 Git & GitHub</div>
+
+        <div class="skill-card">☁ VS Code</div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURED PROJECTS ================= -->
+
+<section class="featured-projects">
+
+    <h2 class="section-heading">
+
+        Featured Projects
+
+    </h2>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+
+            <h3>Courier & Parcel Tracking</h3>
+
+            <p>
+
+                Role-based courier management system built with Django & REST API featuring parcel tracking, booking,
+                reports, dashboards and notifications.
+
+            </p>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>Smart Food Ordering</h3>
+
+            <p>
+
+                Complete online food ordering system with authentication, shopping cart, order management and responsive
+                design.
+
+            </p>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>Placement Management</h3>
+
+            <p>
+
+                Student-company placement portal with dashboards, job posting, resume management and application
+                tracking.
+
+            </p>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>Hospital Appointment</h3>
+
+            <p>
+
+                Doctor appointment booking platform with secure login, scheduling, admin dashboard and patient history.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WHY HIRE ME ================= -->
+
+<section class="why">
+
+    <h2 class="section-heading">
+
+        Why Hire Me?
+
+    </h2>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+
+            <h3>Problem Solver</h3>
+
+            <p>I enjoy building real-world solutions.</p>
+
+        </div>
+
+        <div class="why-card">
+
+            <h3>Fast Learner</h3>
+
+            <p>Always exploring new technologies.</p>
+
+        </div>
+
+        <div class="why-card">
+
+            <h3>Team Player</h3>
+
+            <p>Strong collaboration and communication skills.</p>
+
+        </div>
+
+        <div class="why-card">
+
+            <h3>Clean Coding</h3>
+
+            <p>Readable, maintainable and scalable code.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta">
+
+    <h2>
+
+        Let's Build Something Amazing Together
+
+    </h2>
+
+    <p>
+
+        I'm actively looking for Internship and Full Stack Python Developer opportunities.
+
+    </p>
+
+    <a href="/contact/" class="btn btn-primary">
+
+        Contact Me
+
+    </a>
+
+</section>
+
+<script>
+
+    /* ==========================
+          Typing Animation
+    ========================== */
+
+    const words = [
+        "Python Full Stack Developer",
+        "Django Developer",
+        "MCA Student",
+        "Frontend Enthusiast"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    const typing = document.getElementById("typing");
+
+    function typeEffect() {
+
+        let currentWord = words[wordIndex];
+
+        if (!deleting) {
+
+            typing.textContent = currentWord.substring(0, charIndex++);
+
+            if (charIndex > currentWord.length) {
+
+                deleting = true;
+
+                setTimeout(typeEffect, 1500);
+
+                return;
+
+            }
+
+        } else {
+
+            typing.textContent = currentWord.substring(0, charIndex--);
+
+            if (charIndex < 0) {
+
+                deleting = false;
+
+                wordIndex = (wordIndex + 1) % words.length;
+
+            }
+
+        }
+
+        setTimeout(typeEffect, deleting ? 50 : 100);
+
+    }
+
+    typeEffect();
+
+
+    /* ==========================
+          Counter Animation
+    ========================== */
+
+    const counters = document.querySelectorAll(".counter");
+
+    const speed = 150;
+
+    counters.forEach(counter => {
+
+        const updateCounter = () => {
+
+            const target = +counter.getAttribute("data-target");
+
+            const count = +counter.innerText;
+
+            const increment = Math.ceil(target / speed * 10);
+
+            if (count < target) {
+
+                counter.innerText = count + increment;
+
+                setTimeout(updateCounter, 20);
+
+            } else {
+
+                counter.innerText = target + "+";
+
+            }
+
+        }
+
+        updateCounter();
+
+    });
+
+
+    /* ==========================
+         Scroll Reveal
+    ========================== */
+
+    const reveal = document.querySelectorAll(
+
+        ".about-preview,.skills-home,.featured-projects,.why,.cta,.stat,.project-card,.skill-card,.why-card"
+
+    );
+
+    function revealSection() {
+
+        let windowHeight = window.innerHeight;
+
+        reveal.forEach(section => {
+
+            let top = section.getBoundingClientRect().top;
+
+            if (top < windowHeight - 120) {
+
+                section.style.opacity = "1";
+
+                section.style.transform = "translateY(0px)";
+
+            }
+
+        });
+
+    }
+
+    reveal.forEach(section => {
+
+        section.style.opacity = "0";
+
+        section.style.transform = "translateY(60px)";
+
+        section.style.transition = ".8s";
+
+    });
+
+    window.addEventListener("scroll", revealSection);
+
+    revealSection();
+
+
+    /* ==========================
+          Mouse Glow
+    ========================== */
+
+    const glow = document.createElement("div");
+
+    glow.style.position = "fixed";
+
+    glow.style.width = "250px";
+
+    glow.style.height = "250px";
+
+    glow.style.borderRadius = "50%";
+
+    glow.style.pointerEvents = "none";
+
+    glow.style.background = "radial-gradient(circle,rgba(0,212,255,.18),transparent 70%)";
+
+    glow.style.transform = "translate(-50%,-50%)";
+
+    glow.style.zIndex = "-1";
+
+    document.body.appendChild(glow);
+
+    document.addEventListener("mousemove", (e) => {
+
+        glow.style.left = e.clientX + "px";
+
+        glow.style.top = e.clientY + "px";
+
+    });
+
+
+    /* ==========================
+          Active Navbar
+    ========================== */
+
+    const links = document.querySelectorAll(".nav-links a");
+
+    links.forEach(link => {
+
+        if (link.href === window.location.href) {
+
+            link.style.color = "#00d4ff";
+
+        }
+
+    });
+
+
+    /* ==========================
+         Floating Cards
+    ========================== */
+
+    const cards = document.querySelectorAll(".tech-card");
+
+    cards.forEach((card, index) => {
+
+        setInterval(() => {
+
+            card.style.transform = `translateY(${Math.sin(Date.now() / 600 + index) * 10}px)`;
+
+        }, 30);
+
+    });
+
+
+    /* ==========================
+         Button Ripple
+    ========================== */
+
+    document.querySelectorAll(".btn").forEach(btn => {
+
+        btn.addEventListener("mouseenter", () => {
+
+            btn.style.transition = ".35s";
+
+        });
+
+    });
+
+
+    /* ==========================
+          Console Message
+    ========================== */
+
+    console.log("%cWelcome To My Portfolio 💙",
+
+        "font-size:25px;color:#00d4ff;font-weight:bold;");
+
+</script>
+
+{% endblock %}

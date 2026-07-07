@@ -1,0 +1,793 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Certifications | Saheba Nisha{% endblock %}
+
+{% block content %}
+
+<style>
+/*==============================
+      CERTIFICATES
+==============================*/
+
+.certificate-section{
+
+padding:100px 8%;
+
+}
+
+.certificate-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+
+gap:35px;
+
+margin-top:60px;
+
+}
+
+.certificate-card{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:22px;
+
+overflow:hidden;
+
+transition:.4s;
+
+}
+
+.certificate-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 20px 40px rgba(0,212,255,.18);
+
+}
+
+.certificate-image{
+
+height:260px;
+
+background:#fff;
+
+overflow:hidden;
+
+}
+
+.certificate-image img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:.5s;
+
+display:block;
+
+}
+
+.certificate-card:hover img{
+
+transform:scale(1.08);
+
+}
+
+.certificate-content{
+
+padding:30px;
+
+}
+
+.certificate-content h3{
+
+font-size:28px;
+
+margin-bottom:15px;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.issuer{
+
+color:#cbd5e1;
+
+margin-bottom:30px;
+
+line-height:1.8;
+
+}
+
+.certificate-buttons{
+
+display:flex;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+@media(max-width:768px){
+
+.certificate-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.certificate-image{
+
+height:220px;
+
+}
+
+.certificate-buttons{
+
+flex-direction:column;
+
+}
+
+.certificate-buttons a{
+
+width:100%;
+
+text-align:center;
+
+}
+
+}
+
+/*==================================
+      FEATURED CERTIFICATE
+==================================*/
+
+.featured-certificate{
+
+display:grid;
+
+grid-template-columns:1.2fr 1fr;
+
+gap:50px;
+
+margin-top:60px;
+
+padding:35px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:30px;
+
+backdrop-filter:blur(18px);
+
+transition:.4s;
+
+}
+
+.featured-certificate:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 20px 45px rgba(0,212,255,.18);
+
+}
+
+.featured-image{
+
+height:450px;
+
+overflow:hidden;
+
+border-radius:20px;
+
+background:#fff;
+
+}
+
+.featured-image img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:.5s;
+
+}
+
+.featured-certificate:hover img{
+
+transform:scale(1.05);
+
+}
+
+.featured-content{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+.featured-badge{
+
+display:inline-block;
+
+width:max-content;
+
+padding:8px 18px;
+
+background:#00d4ff;
+
+color:#08111f;
+
+border-radius:25px;
+
+font-weight:700;
+
+margin-bottom:20px;
+
+}
+
+.featured-content h2{
+
+font-size:38px;
+
+margin-bottom:20px;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.featured-content p{
+
+line-height:2;
+
+color:#cbd5e1;
+
+margin-bottom:30px;
+
+}
+
+.certificate-info{
+
+display:flex;
+
+gap:40px;
+
+margin-bottom:35px;
+
+flex-wrap:wrap;
+
+}
+
+.certificate-info strong{
+
+display:block;
+
+margin-bottom:8px;
+
+color:#00d4ff;
+
+}
+
+@media(max-width:992px){
+
+.featured-certificate{
+
+grid-template-columns:1fr;
+
+}
+
+.featured-image{
+
+height:300px;
+
+}
+
+}
+</style>
+
+<!--==========================================
+        OFFLINE CERTIFICATION
+===========================================-->
+
+<section class="certificate-section">
+
+<div class="section-heading">
+
+<span>MY CERTIFICATION</span>
+
+<h2>Internship Certificate</h2>
+
+<p>
+
+My internship certificate represents practical industry experience and
+hands-on software development using Python and Django, Database.
+
+</p>
+
+</div>
+
+<div class="featured-certificate">
+
+<div class="featured-image">
+
+<img src="{% static 'certificates/seeree.jpeg' %}" alt="Internship Certificate">
+
+</div>
+
+<div class="featured-content">
+
+<span class="featured-badge">
+
+Featured
+
+</span>
+
+<h2>
+
+Python Full Stack Development Internship
+
+</h2>
+
+<p>
+
+Successfully completed a professional internship in Python Full Stack
+Development where I worked on Django applications, frontend development,
+database management, authentication, REST APIs, and real-world software
+development practices.
+
+</p>
+
+<div class="certificate-info">
+
+<div>
+
+<strong>Company</strong>
+
+<p>Seeree Pvt. Ltd. </p>
+
+</div>
+
+<div>
+
+<strong>Duration</strong>
+
+<p>6 Months</p>
+
+</div>
+
+<div>
+
+<strong>Location</strong>
+
+<p>Archaya Vihar, Bhubaneswar</p>
+
+</div>
+
+</div>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/seeree.jpeg' %}"
+
+target="_blank"
+
+class="btn btn-primary">
+
+View Certificate
+
+</a>
+
+<a href="{% static 'certificates/seeree.jpeg' %}"
+
+download
+
+class="btn btn-outline">
+
+Download
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!--==========================================
+        ONLINE CERTIFICATES
+===========================================-->
+
+<section class="certificate-section">
+
+<div class="section-heading">
+
+<span>ONLINE CERTIFICATIONS</span>
+
+<h2>Professional Courses</h2>
+
+</div>
+
+<div class="certificate-grid">
+
+<!-- Python -->
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{% static 'certificates/exceller.jpeg' %}">
+
+</div>
+
+<div class="certificate-content">
+
+<h3>Foundation of Programming with Python </h3>
+
+<p class="issuer">
+
+                    Issued By :
+                    <strong>Excelr</strong>
+
+                </p>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/exceller.jpeg' %}" class="btn btn-primary">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{% static 'certificates/adobe.jpeg' %}">
+
+</div>
+
+<div class="certificate-content">
+
+<h3>Design Fundamentals with AI</h3>
+
+<p class="issuer">
+
+                    Issued By :
+                    <strong>Adobe</strong>
+
+                </p>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/adobe.jpeg' %}" class="btn btn-primary">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{% static 'certificates/nxt_wave.jpeg' %}">
+
+</div>
+
+<div class="certificate-content">
+
+<h3>Build Your Own Generative AI Model</h3>
+
+<p class="issuer">
+
+                    Issued By :
+                    <strong>Nxt Wave</strong>
+
+                </p>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/nxt_wave.jpeg' %}" class="btn btn-primary">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{% static 'certificates/ML.jpeg' %}">
+
+</div>
+
+<div class="certificate-content">
+
+<h3>Machine Learning and Image Processing</h3>
+
+<p class="issuer">
+
+                    Issued By :
+                    <strong>ThingQbator</strong>
+
+                </p>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/ML.jpeg' %}" class="btn btn-primary">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{% static 'certificates/html_css.jpeg' %}">
+
+</div>
+
+<div class="certificate-content">
+
+<h3>HTML & CSS</h3>
+
+<p class="issuer">
+
+                    Issued By :
+                    <strong>ThingQbator</strong>
+
+                </p>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/html_css.jpeg' %}" class="btn btn-primary">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{% static 'certificates/ibm_cyber.jpeg' %}">
+
+</div>
+
+<div class="certificate-content">
+
+<h3>Introduction to Cybersecurity Essentials</h3>
+
+<p class="issuer">
+
+                    Issued By :
+                    <strong>IBM</strong>
+
+                </p>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/ibm_cyber.jpeg' %}" class="btn btn-primary">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{% static 'certificates/ibm_python.jpeg' %}">
+
+</div>
+
+<div class="certificate-content">
+
+<h3>Database and SQL for Data Science with Python</h3>
+
+<p class="issuer">
+
+                    Issued By :
+                    <strong>IBM</strong>
+
+                </p>
+
+<div class="certificate-buttons">
+
+<a href="{% static 'certificates/ibm_python.jpeg' %}" class="btn btn-primary">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/*====================================
+        SCROLL REVEAL
+=====================================*/
+
+const cards = document.querySelectorAll(".certificate-card");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+            entry.target.style.opacity = "1";
+
+            entry.target.style.transform = "translateY(0)";
+
+        }
+
+    });
+
+},{
+
+    threshold:0.15
+
+});
+
+cards.forEach(card=>{
+
+    card.style.opacity="0";
+
+    card.style.transform="translateY(60px)";
+
+    card.style.transition="all .8s ease";
+
+    observer.observe(card);
+
+});
+
+
+/*====================================
+        HOVER TILT EFFECT
+=====================================*/
+
+cards.forEach(card=>{
+
+    card.addEventListener("mousemove",(e)=>{
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+
+        const y = e.clientY - rect.top;
+
+        const rotateY = ((x / rect.width) - 0.5) * 12;
+
+        const rotateX = ((y / rect.height) - 0.5) * -12;
+
+        card.style.transform = `
+            perspective(1000px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            translateY(-8px)
+        `;
+
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform = "perspective(1000px) rotateX(0) rotateY(0)";
+
+    });
+
+});
+
+
+/*====================================
+      BUTTON RIPPLE EFFECT
+=====================================*/
+
+const buttons=document.querySelectorAll(".certificate-buttons a");
+
+buttons.forEach(button=>{
+
+button.addEventListener("click",function(e){
+
+const circle=document.createElement("span");
+
+const size=Math.max(this.clientWidth,this.clientHeight);
+
+const rect=this.getBoundingClientRect();
+
+circle.style.width=size+"px";
+
+circle.style.height=size+"px";
+
+circle.style.left=(e.clientX-rect.left-size/2)+"px";
+
+circle.style.top=(e.clientY-rect.top-size/2)+"px";
+
+circle.classList.add("ripple");
+
+this.appendChild(circle);
+
+setTimeout(()=>{
+
+circle.remove();
+
+},600);
+
+});
+
+});
+
+</script>
+
+{% endblock %}

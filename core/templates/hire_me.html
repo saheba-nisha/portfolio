@@ -1,0 +1,437 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hire Me | Saheba Nisha{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="success-message">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+<style>
+
+/*=====================================
+        HIRE ME PAGE
+======================================*/
+
+.hire-section{
+
+    min-height:100vh;
+
+    padding:120px 8%;
+
+}
+
+.hire-container{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:50px;
+
+    align-items:center;
+
+}
+
+.hire-info h1{
+
+    font-size:60px;
+
+    font-family:'Outfit',sans-serif;
+
+    margin-bottom:20px;
+
+}
+
+.hire-info h1 span{
+
+    color:#00D4FF;
+
+}
+
+.hire-info p{
+
+    font-size:17px;
+
+    line-height:1.9;
+
+    color:#cbd5e1;
+
+    margin-bottom:35px;
+
+}
+
+.hire-highlights{
+
+    display:grid;
+
+    gap:20px;
+
+}
+
+.highlight{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    padding:18px;
+
+    border-radius:15px;
+
+    transition:.4s;
+
+}
+
+.highlight:hover{
+
+    transform:translateX(8px);
+
+    border-color:#00D4FF;
+
+}
+
+.highlight i{
+
+    font-size:22px;
+
+    color:#00D4FF;
+
+}
+
+.hire-form{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+}
+
+.hire-form h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    font-family:'Outfit',sans-serif;
+
+}
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+.form-group input,
+
+.form-group select,
+
+.form-group textarea{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    color:aqua;
+
+    font-size:15px;
+
+}
+
+.form-group textarea{
+
+    resize:none;
+
+    height:130px;
+
+}
+
+.submit-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    background:linear-gradient(135deg,#00D4FF,#7C3AED);
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.4s;
+
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 35px rgba(0,212,255,.25);
+
+}
+
+@media(max-width:992px){
+
+.hire-container{
+
+grid-template-columns:1fr;
+
+}
+
+.hire-info{
+
+text-align:center;
+
+}
+
+}
+
+.success-message{
+
+background:#10b981;
+
+padding:18px;
+
+border-radius:12px;
+
+text-align:center;
+
+margin-bottom:35px;
+
+font-weight:600;
+
+animation:fadeDown .5s;
+
+}
+
+@keyframes fadeDown{
+
+from{
+
+opacity:0;
+
+transform:translateY(-20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+
+<section class="hire-section">
+
+<div class="hire-container">
+
+<div class="hire-info">
+
+<h1>
+
+Let's <span>Work Together</span>
+
+</h1>
+
+<p>
+
+Thank you for your interest in my profile.
+If you're looking for a Python Full Stack Developer for a full-time role,
+internship, freelance project, or contract opportunity,
+please fill out the hiring request form.
+
+I will review your request and respond as soon as possible.
+
+</p>
+
+<div class="hire-highlights">
+
+<div class="highlight">
+
+<i class="fa-solid fa-code"></i>
+
+<div>
+
+<h4>Python Full Stack Developer</h4>
+
+<p>Django • HTML • CSS • JavaScript</p>
+
+</div>
+
+</div>
+
+<div class="highlight">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<div>
+
+<h4>Available For</h4>
+
+<p>Full Time • Internship • Freelance</p>
+
+</div>
+
+</div>
+
+<div class="highlight">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<div>
+
+<h4>Location</h4>
+
+<p>Bhubaneswar, Odisha, India</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="hire-form">
+
+<h2>Hiring Request</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="form-group">
+
+<input type="text" name="recruiter_name" placeholder="Recruiter Name" required>
+
+</div>
+
+<div class="form-group">
+
+<input type="text" name="company_name" placeholder="Company Name" required>
+
+</div>
+
+<div class="form-group">
+
+<input type="email" name="email" placeholder="Company Email" required>
+
+</div>
+
+<div class="form-group">
+
+<input type="text" name="phone" placeholder="Phone Number">
+
+</div>
+
+<div class="form-group">
+
+<input type="text" name="job_role" placeholder="Job Role" required>
+
+</div>
+
+<div class="form-group">
+
+<input type="text" name="location" placeholder="Job Location">
+
+</div>
+
+<div class="form-group">
+
+<select name="employment_type" required>
+
+<option value="">Employment Type</option>
+
+<option>Full Time</option>
+
+<option>Part Time</option>
+
+<option>Internship</option>
+
+<option>Freelance</option>
+
+<option>Contract</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<input type="text" name="salary" placeholder="Salary (Optional)">
+
+</div>
+
+<div class="form-group">
+
+<textarea name="message" placeholder="Write your hiring requirements..." required></textarea>
+
+</div>
+
+<button class="submit-btn">
+
+Send Hiring Request
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

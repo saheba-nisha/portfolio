@@ -1,0 +1,1779 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Experience | Saheba Nisha{% endblock %}
+
+{% block content %}
+
+<style>
+
+/*=====================================
+        EXPERIENCE HERO
+======================================*/
+
+.experience-hero{
+
+    position:relative;
+
+    min-height:100vh;
+
+    padding:120px 8%;
+
+    display:flex;
+
+    align-items:center;
+
+    overflow:hidden;
+
+}
+
+/* Background Glow */
+
+.experience-hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:700px;
+
+    height:700px;
+
+    background:radial-gradient(circle,#00d4ff22,transparent 70%);
+
+    top:-220px;
+
+    right:-150px;
+
+    animation:floatGlow1 8s ease-in-out infinite;
+
+}
+
+.experience-hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+
+    height:600px;
+
+    background:radial-gradient(circle,#7c3aed20,transparent 70%);
+
+    bottom:-220px;
+
+    left:-180px;
+
+    animation:floatGlow2 9s ease-in-out infinite;
+
+}
+
+@keyframes floatGlow1{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(35px);
+
+}
+
+}
+
+@keyframes floatGlow2{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-35px);
+
+}
+
+}
+
+/*=====================================
+        HERO GRID
+======================================*/
+
+.experience-container{
+
+position:relative;
+
+z-index:5;
+
+width:100%;
+
+display:grid;
+
+grid-template-columns:1.2fr .8fr;
+
+gap:70px;
+
+align-items:center;
+
+}
+
+.hero-tag{
+
+display:inline-block;
+
+padding:10px 24px;
+
+background:rgba(0,212,255,.12);
+
+border:1px solid rgba(0,212,255,.25);
+
+color:#00d4ff;
+
+border-radius:30px;
+
+letter-spacing:2px;
+
+margin-bottom:25px;
+
+}
+
+.hero-title{
+
+font-size:68px;
+
+font-family:'Outfit',sans-serif;
+
+line-height:1.15;
+
+margin-bottom:25px;
+
+}
+
+.hero-title span{
+
+color:#00d4ff;
+
+}
+
+.hero-description{
+
+font-size:18px;
+
+line-height:2;
+
+color:#cbd5e1;
+
+margin-bottom:40px;
+
+max-width:700px;
+
+}
+
+.hero-buttons{
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+/*=====================================
+        EXPERIENCE SUMMARY
+======================================*/
+
+.summary-card{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:28px;
+
+padding:35px;
+
+}
+
+.summary-card h3{
+
+font-size:30px;
+
+margin-bottom:30px;
+
+}
+
+.summary-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+.summary-item{
+
+background:rgba(255,255,255,.04);
+
+padding:22px;
+
+border-radius:18px;
+
+text-align:center;
+
+transition:.35s;
+
+}
+
+.summary-item:hover{
+
+transform:translateY(-8px);
+
+border:1px solid #00d4ff;
+
+}
+
+.summary-item h2{
+
+font-size:46px;
+
+color:#00d4ff;
+
+margin-bottom:10px;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.summary-item p{
+
+color:#cbd5e1;
+
+font-size:15px;
+
+}
+
+/*=====================================
+      SCROLL INDICATOR
+======================================*/
+
+.scroll-indicator{
+
+position:absolute;
+
+bottom:35px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+letter-spacing:2px;
+
+font-size:14px;
+
+color:#94a3b8;
+
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translate(-50%,0);
+
+}
+
+50%{
+
+transform:translate(-50%,12px);
+
+}
+
+}
+
+/*=====================================
+        RESPONSIVE
+======================================*/
+
+@media(max-width:992px){
+
+.experience-container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.hero-description{
+
+margin:auto auto 40px;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+.hero-title{
+
+font-size:48px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.hero-title{
+
+font-size:38px;
+
+}
+
+.summary-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+/*======================================
+        INTERNSHIP
+======================================*/
+
+.internship-section{
+
+padding:120px 8%;
+
+}
+
+.internship-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:30px;
+
+backdrop-filter:blur(18px);
+
+overflow:hidden;
+
+transition:.4s;
+
+}
+
+.internship-card:hover{
+
+transform:translateY(-8px);
+
+border-color:#00d4ff;
+
+}
+
+.company-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:35px;
+
+background:rgba(255,255,255,.04);
+
+flex-wrap:wrap;
+
+gap:20px;
+
+}
+
+.company-logo{
+
+    width:110px;
+
+    height:110px;
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    padding:12px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    transition:.4s;
+
+}
+
+.company-logo img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    transition:.4s;
+
+}
+
+.internship-card:hover .company-logo{
+
+    transform:rotate(-5deg) scale(1.08);
+
+}
+
+.internship-card:hover .company-logo img{
+
+    transform:scale(1.05);
+
+}
+
+.company-info{
+
+flex:1;
+
+}
+
+.company-info h2{
+
+font-size:34px;
+
+margin-bottom:8px;
+
+}
+
+.company-info h4{
+
+color:#00d4ff;
+
+margin-bottom:10px;
+
+}
+
+.company-info p{
+
+color:#cbd5e1;
+
+}
+
+.internship-status span{
+
+background:#16a34a;
+
+padding:10px 20px;
+
+border-radius:30px;
+
+font-weight:600;
+
+}
+
+.internship-body{
+
+display:grid;
+
+grid-template-columns:2fr 1fr;
+
+gap:40px;
+
+padding:45px;
+
+}
+
+.internship-left h3,
+
+.internship-right h3{
+
+margin-bottom:20px;
+
+}
+
+.internship-left p{
+
+line-height:2;
+
+color:#cbd5e1;
+
+margin-bottom:30px;
+
+}
+
+.technology-list{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+}
+
+.technology-list span{
+
+padding:10px 18px;
+
+background:rgba(0,212,255,.1);
+
+color:#00d4ff;
+
+border-radius:30px;
+
+}
+
+.duration-card{
+
+background:rgba(255,255,255,.04);
+
+padding:35px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.duration-card h2{
+
+font-size:48px;
+
+color:#00d4ff;
+
+margin-bottom:15px;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+/*======================================
+        RESPONSIBILITY
+======================================*/
+
+.responsibility-section{
+
+padding:120px 8%;
+
+}
+
+.responsibility-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+margin-top:60px;
+
+}
+
+.responsibility-card{
+
+background:rgba(255,255,255,.05);
+
+padding:35px;
+
+border-radius:22px;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.35s;
+
+text-align:center;
+
+}
+
+.responsibility-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+}
+
+.icon{
+
+font-size:52px;
+
+margin-bottom:20px;
+
+}
+
+.responsibility-card h3{
+
+margin-bottom:15px;
+
+}
+
+.responsibility-card p{
+
+line-height:1.9;
+
+color:#cbd5e1;
+
+}
+
+@media(max-width:992px){
+
+.internship-body{
+
+grid-template-columns:1fr;
+
+}
+
+.company-header{
+
+text-align:center;
+
+justify-content:center;
+
+}
+
+}
+/*======================================
+        SKILLS GAINED
+======================================*/
+
+.skills-gained-section{
+
+padding:120px 8%;
+
+}
+
+.skills-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+margin-top:60px;
+
+}
+
+.skill-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:22px;
+
+padding:35px;
+
+text-align:center;
+
+transition:.35s;
+
+backdrop-filter:blur(12px);
+
+}
+
+.skill-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 15px 35px rgba(0,212,255,.15);
+
+}
+
+.skill-icon{
+
+font-size:48px;
+
+margin-bottom:20px;
+
+}
+
+.skill-card h3{
+
+margin-bottom:15px;
+
+}
+
+.skill-card p{
+
+line-height:1.9;
+
+color:#cbd5e1;
+
+}
+
+/*======================================
+        ACHIEVEMENTS
+======================================*/
+
+.achievement-section{
+
+padding:120px 8%;
+
+}
+
+.achievement-list{
+
+max-width:900px;
+
+margin:60px auto 0;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.achievement-item{
+
+display:flex;
+
+gap:20px;
+
+align-items:flex-start;
+
+padding:25px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+transition:.35s;
+
+}
+
+.achievement-item:hover{
+
+transform:translateX(10px);
+
+border-color:#00d4ff;
+
+}
+
+.achievement-item span{
+
+font-size:28px;
+
+color:#22c55e;
+
+font-weight:bold;
+
+}
+
+.achievement-item p{
+
+line-height:1.8;
+
+color:#cbd5e1;
+
+}
+
+/*======================================
+        LEARNING TIMELINE
+======================================*/
+
+.learning-section{
+
+padding:120px 8%;
+
+}
+
+.journey-timeline{
+
+max-width:900px;
+
+margin:70px auto 0;
+
+position:relative;
+
+}
+
+.journey-timeline::before{
+
+content:"";
+
+position:absolute;
+
+left:22px;
+
+top:0;
+
+bottom:0;
+
+width:3px;
+
+background:#00d4ff;
+
+}
+
+.journey-step{
+
+display:flex;
+
+gap:30px;
+
+margin-bottom:50px;
+
+position:relative;
+
+}
+
+.circle{
+
+width:45px;
+
+height:45px;
+
+border-radius:50%;
+
+background:#00d4ff;
+
+color:#111827;
+
+font-weight:bold;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+z-index:2;
+
+}
+
+.journey-content{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:18px;
+
+padding:25px;
+
+flex:1;
+
+transition:.35s;
+
+}
+
+.journey-content:hover{
+
+border-color:#00d4ff;
+
+transform:translateY(-5px);
+
+}
+
+.journey-content h3{
+
+margin-bottom:12px;
+
+}
+
+.journey-content p{
+
+color:#cbd5e1;
+
+line-height:1.8;
+
+}
+
+@media(max-width:768px){
+
+.journey-step{
+
+gap:20px;
+
+}
+
+}
+/*=====================================
+        CAREER OBJECTIVE
+======================================*/
+
+.career-section{
+
+padding:120px 8%;
+
+text-align:center;
+
+}
+
+.career-section p{
+
+max-width:900px;
+
+margin:auto;
+
+line-height:2;
+
+color:#cbd5e1;
+
+}
+
+/*=====================================
+        CTA
+======================================*/
+
+.experience-cta{
+
+padding:120px 8%;
+
+}
+
+.cta-content{
+
+background:linear-gradient(135deg,
+rgba(0,212,255,.10),
+rgba(124,58,237,.10));
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border-radius:30px;
+
+padding:70px;
+
+text-align:center;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.cta-content::before{
+
+content:"";
+
+position:absolute;
+
+width:320px;
+
+height:320px;
+
+background:rgba(0,212,255,.08);
+
+border-radius:50%;
+
+top:-120px;
+
+right:-120px;
+
+}
+
+.cta-content h2{
+
+font-size:48px;
+
+margin-bottom:25px;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.cta-content p{
+
+max-width:800px;
+
+margin:auto;
+
+line-height:2;
+
+color:#cbd5e1;
+
+margin-bottom:40px;
+
+}
+
+.cta-buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+@media(max-width:768px){
+
+.cta-content{
+
+padding:45px 25px;
+
+}
+
+.cta-content h2{
+
+font-size:34px;
+
+}
+
+.cta-buttons{
+
+flex-direction:column;
+
+}
+
+.cta-buttons .btn{
+
+width:100%;
+
+text-align:center;
+
+}
+
+}
+</style>
+
+<section class="experience-hero">
+
+<div class="experience-container">
+
+<div class="hero-left">
+
+<div class="hero-tag">
+
+PROFESSIONAL EXPERIENCE
+
+</div>
+
+<h1 class="hero-title">
+
+Learning Through <span>Real-World Experience</span>
+
+</h1>
+
+<p class="hero-description">
+
+My internship allowed me to strengthen my skills in Python, Django, frontend development, database management, and software development practices. It provided valuable hands-on experience in building real-world web applications while improving teamwork, problem-solving, and professional communication.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="{% url 'projects' %}" class="btn btn-primary">
+
+View Projects
+
+</a>
+
+<a href="{% static 'resume/resume.pdf' %}" download class="btn btn-outline">
+
+Download Resume
+
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="summary-card">
+
+<h3>
+
+Experience Highlights
+
+</h3>
+
+<div class="summary-grid">
+
+<div class="summary-item">
+
+<h2 class="counter" data-target="1">0</h2>
+
+<p>Internship</p>
+
+</div>
+
+<div class="summary-item">
+
+<h2 class="counter" data-target="4">0</h2>
+
+<p>Projects</p>
+
+</div>
+
+<div class="summary-item">
+
+<h2 class="counter" data-target="10">0</h2>
+
+<p>Technologies</p>
+
+</div>
+
+<div class="summary-item">
+
+<h2 class="counter" data-target="100">0</h2>
+
+<p>Learning Passion</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="scroll-indicator">
+
+SCROLL ↓
+
+</div>
+
+</section>
+<!--=====================================
+        INTERNSHIP EXPERIENCE
+======================================-->
+
+<section class="internship-section">
+
+    <div class="section-heading">
+
+        <span>INTERNSHIP EXPERIENCE</span>
+
+        <h2>Python Full Stack Developer Intern</h2>
+
+        <p>
+
+            My internship provided hands-on experience in developing modern
+            web applications using Python and Django while collaborating
+            on real-world development tasks.
+
+        </p>
+
+    </div>
+
+    <div class="internship-card">
+
+        <div class="company-header">
+
+           <div class="company-logo">
+
+    <img src="{% static 'images/logo/logo.png' %}" alt="Company Logo">
+
+</div>
+            <div class="company-info">
+
+                <h2>Seeree Pvt. Ltd. </h2>
+
+                <h4>Python Full Stack Developer Intern</h4>
+
+                <p>
+
+                    📍 Acharya Vihar, Bhubaneswar, Odisha
+
+                </p>
+
+            </div>
+
+            <div class="internship-status">
+
+                <span>
+
+                    Completed
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="internship-body">
+
+            <div class="internship-left">
+
+                <h3>
+
+                    Internship Summary
+
+                </h3>
+
+                <p>
+
+                    During my internship, I worked on developing responsive
+                    web applications using UI/UX and Django. I gained practical
+                    experience in backend development, frontend integration,
+                    authentication, database management, REST APIs,
+                    debugging, and software testing.
+
+                </p>
+
+                <div class="technology-list">
+
+                    <span>Python</span>
+
+                    <span>Django</span>
+
+                    <span>HTML5</span>
+
+                    <span>CSS3</span>
+
+                    <span>JavaScript</span>
+
+                    <span>Bootstrap</span>
+
+                    <span>SQLite</span>
+
+                    <span>Git</span>
+
+                </div>
+
+            </div>
+
+            <div class="internship-right">
+
+                <h3>
+
+                    Internship Duration
+
+                </h3>
+
+                <div class="duration-card">
+
+                    <h2>6 Months</h2>
+
+                    <p>
+
+                        Full Stack Development Training & Internship
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=====================================
+        RESPONSIBILITIES
+======================================-->
+
+<section class="responsibility-section">
+
+    <div class="section-heading">
+
+        <span>RESPONSIBILITIES</span>
+
+        <h2>What I Worked On</h2>
+
+    </div>
+
+    <div class="responsibility-grid">
+
+        <div class="responsibility-card">
+
+            <div class="icon">🐍</div>
+
+            <h3>Backend Development</h3>
+
+            <p>
+
+                Built backend modules using Python and Django following
+                MVC architecture.
+
+            </p>
+
+        </div>
+
+        <div class="responsibility-card">
+
+            <div class="icon">🎨</div>
+
+            <h3>Frontend Development</h3>
+
+            <p>
+
+                Developed responsive user interfaces using HTML, CSS,
+                JavaScript and Bootstrap.
+
+            </p>
+
+        </div>
+
+        <div class="responsibility-card">
+
+            <div class="icon">🗄</div>
+
+            <h3>Database Design</h3>
+
+            <p>
+
+                Managed relational databases using SQLite and MySQL.
+
+            </p>
+
+        </div>
+
+        <div class="responsibility-card">
+
+            <div class="icon">🔐</div>
+
+            <h3>Authentication</h3>
+
+            <p>
+
+                Implemented secure login, registration and role-based
+                authentication systems.
+
+            </p>
+
+        </div>
+
+        <div class="responsibility-card">
+
+            <div class="icon">🔗</div>
+
+            <h3>REST APIs</h3>
+
+            <p>
+
+                Developed and consumed REST APIs for data communication.
+
+            </p>
+
+        </div>
+
+        <div class="responsibility-card">
+
+            <div class="icon">🧪</div>
+
+            <h3>Testing & Debugging</h3>
+
+            <p>
+
+                Tested applications, fixed bugs and improved overall
+                application performance.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=====================================
+        SKILLS GAINED
+======================================-->
+
+<section class="skills-gained-section">
+
+    <div class="section-heading">
+
+        <span>PROFESSIONAL GROWTH</span>
+
+        <h2>Skills I Strengthened</h2>
+
+        <p>
+
+            Throughout my internship, I enhanced both my technical knowledge
+            and professional abilities by working on real-world development tasks.
+
+        </p>
+
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🐍</div>
+
+            <h3>Python Development</h3>
+
+            <p>Improved problem-solving and backend programming using Python.</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🎯</div>
+
+            <h3>Django Framework</h3>
+
+            <p>Developed scalable web applications using Django architecture.</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🌐</div>
+
+            <h3>Frontend Development</h3>
+
+            <p>Created responsive interfaces using HTML, CSS and JavaScript.</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🗄️</div>
+
+            <h3>Database Management</h3>
+
+            <p>Worked with SQLite and MySQL for efficient data management.</p>
+
+        </div>
+
+        
+        <div class="skill-card">
+
+            <div class="skill-icon">🤝</div>
+
+            <h3>Team Collaboration</h3>
+
+            <p>Improved communication, teamwork, and software development practices.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=====================================
+        ACHIEVEMENTS
+======================================-->
+
+<section class="achievement-section">
+
+    <div class="section-heading">
+
+        <span>ACHIEVEMENTS</span>
+
+        <h2>What I Accomplished</h2>
+
+    </div>
+
+    <div class="achievement-list">
+
+        <div class="achievement-item">
+
+            <span>✔</span>
+
+            <p>Built dynamic web applications using Python and Django.</p>
+
+        </div>
+
+        <div class="achievement-item">
+
+            <span>✔</span>
+
+            <p>Implemented secure user authentication and authorization.</p>
+
+        </div>
+
+        <div class="achievement-item">
+
+            <span>✔</span>
+
+            <p>Designed responsive and user-friendly web interfaces.</p>
+
+        </div>
+
+        <div class="achievement-item">
+
+            <span>✔</span>
+
+            <p>Worked with relational databases and CRUD operations.</p>
+
+        </div>
+
+        <div class="achievement-item">
+
+            <span>✔</span>
+
+            <p>Integrated REST APIs into Django applications.</p>
+
+        </div>
+
+        <div class="achievement-item">
+
+            <span>✔</span>
+
+            <p>Improved debugging and testing skills through real-world projects.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=====================================
+        LEARNING JOURNEY
+======================================-->
+
+<section class="learning-section">
+
+    <div class="section-heading">
+
+        <span>LEARNING JOURNEY</span>
+
+        <h2>From Learning to Building</h2>
+
+    </div>
+
+    <div class="journey-timeline">
+
+        <div class="journey-step">
+
+            <div class="circle">1</div>
+
+            <div class="journey-content">
+
+                <h3>Understanding Requirements</h3>
+
+                <p>Learned how software projects are planned and organized before development.</p>
+
+            </div>
+
+        </div>
+
+        <div class="journey-step">
+
+            <div class="circle">2</div>
+
+            <div class="journey-content">
+
+                <h3>Developing Features</h3>
+
+                <p>Created frontend interfaces, backend logic, and database models.</p>
+
+            </div>
+
+        </div>
+
+        <div class="journey-step">
+
+            <div class="circle">3</div>
+
+            <div class="journey-content">
+
+                <h3>Testing & Debugging</h3>
+
+                <p>Resolved issues, optimized performance, and enhanced usability.</p>
+
+            </div>
+
+        </div>
+
+        <div class="journey-step">
+
+            <div class="circle">4</div>
+
+            <div class="journey-content">
+
+                <h3>Project Delivery</h3>
+
+                <p>Delivered complete web applications following best development practices.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!--=====================================
+        CAREER OBJECTIVE
+======================================-->
+
+<section class="career-section">
+
+    <div class="section-heading">
+
+        <span>CAREER OBJECTIVE</span>
+
+        <h2>Building My Career in Software Development</h2>
+
+        <p>
+
+            As an MCA graduate with a strong foundation in Python, Django,
+            HTML, CSS, JavaScript, SQL, and REST APIs, I aim to contribute
+            to innovative software projects while continuously improving my
+            technical skills. I am passionate about building scalable,
+            user-friendly web applications and growing as a Full Stack
+            Developer.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!--=====================================
+        CALL TO ACTION
+======================================-->
+
+<section class="experience-cta">
+
+    <div class="cta-content">
+
+        <h2>
+
+            Let's Create Something Amazing Together
+
+        </h2>
+
+        <p>
+
+            I am actively looking for opportunities as a Python/Django
+            Developer where I can contribute, learn, and grow while building
+            impactful software solutions.
+
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="{% url 'hire_me' %}" class="btn">
+    Hire Me
+</a>
+
+            <a href="{% static 'resume/resume.pdf' %}" download class="btn btn-outline">
+
+                Download Resume
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+/*=============================
+      COUNTER ANIMATION
+=============================*/
+
+const counters=document.querySelectorAll(".counter");
+
+const startCounter=()=>{
+
+    counters.forEach(counter=>{
+
+        const target=+counter.dataset.target;
+
+        let count=0;
+
+        const speed=Math.ceil(target/40);
+
+        const update=()=>{
+
+            count+=speed;
+
+            if(count<target){
+
+                counter.innerText=count;
+
+                requestAnimationFrame(update);
+
+            }else{
+
+                counter.innerText=target+"+";
+
+            }
+
+        }
+
+        update();
+
+    });
+
+}
+
+/*=============================
+      SCROLL REVEAL
+=============================*/
+
+const revealElements=document.querySelectorAll(
+
+'.internship-card,.responsibility-card,.skill-card,.achievement-item,.journey-content,.cta-content,.summary-card'
+
+);
+
+const observer=new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+
+entry.target.style.transform="translateY(0)";
+
+}
+
+});
+
+},{threshold:.15});
+
+revealElements.forEach(item=>{
+
+item.style.opacity="0";
+
+item.style.transform="translateY(50px)";
+
+item.style.transition="all .8s ease";
+
+observer.observe(item);
+
+});
+
+/*=============================
+      START COUNTERS
+=============================*/
+
+window.addEventListener("load",startCounter);
+
+</script>
+
+{% endblock %}

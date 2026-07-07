@@ -1,0 +1,1257 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact | Saheba Nisha{% endblock %}
+
+{% block content %}
+
+<style>
+
+/*=====================================
+        CONTACT HERO
+======================================*/
+
+.contact-hero{
+
+    position:relative;
+
+    min-height:100vh;
+
+    padding:120px 8%;
+
+    display:flex;
+
+    align-items:center;
+
+    overflow:hidden;
+
+}
+
+/* Background Glow */
+
+.contact-hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:700px;
+
+    height:700px;
+
+    background:radial-gradient(circle,#00d4ff22,transparent 70%);
+
+    top:-220px;
+
+    right:-180px;
+
+    animation:floatGlow1 8s ease-in-out infinite;
+
+}
+
+.contact-hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+
+    height:600px;
+
+    background:radial-gradient(circle,#7c3aed20,transparent 70%);
+
+    bottom:-220px;
+
+    left:-180px;
+
+    animation:floatGlow2 9s ease-in-out infinite;
+
+}
+
+@keyframes floatGlow1{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(35px);
+
+}
+
+}
+
+@keyframes floatGlow2{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-35px);
+
+}
+
+}
+
+/*=====================================
+        HERO LAYOUT
+======================================*/
+
+.contact-container{
+
+position:relative;
+
+z-index:2;
+
+display:grid;
+
+grid-template-columns:1.2fr .8fr;
+
+gap:60px;
+
+align-items:center;
+
+width:100%;
+
+}
+
+.hero-tag{
+
+display:inline-block;
+
+padding:10px 22px;
+
+background:rgba(0,212,255,.1);
+
+border:1px solid rgba(0,212,255,.25);
+
+color:#00d4ff;
+
+border-radius:30px;
+
+letter-spacing:2px;
+
+margin-bottom:25px;
+
+font-size:14px;
+
+}
+
+.hero-title{
+
+font-size:68px;
+
+font-family:'Outfit',sans-serif;
+
+line-height:1.15;
+
+margin-bottom:25px;
+
+}
+
+.hero-title span{
+
+color:#00d4ff;
+
+}
+
+.hero-description{
+
+font-size:18px;
+
+line-height:2;
+
+color:#cbd5e1;
+
+margin-bottom:40px;
+
+max-width:700px;
+
+}
+
+.hero-buttons{
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+/*=====================================
+      QUICK INFO CARD
+======================================*/
+
+.quick-contact{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:25px;
+
+padding:35px;
+
+}
+
+.quick-contact h3{
+
+font-size:28px;
+
+margin-bottom:25px;
+
+}
+
+.info-box{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+padding:18px;
+
+margin-bottom:18px;
+
+background:rgba(255,255,255,.04);
+
+border-radius:16px;
+
+transition:.35s;
+
+}
+
+.info-box:hover{
+
+transform:translateX(8px);
+
+border:1px solid #00d4ff;
+
+}
+
+.info-icon{
+
+width:55px;
+
+height:55px;
+
+border-radius:50%;
+
+background:#00d4ff;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:24px;
+
+color:#08111f;
+
+}
+
+.info-text h4{
+
+margin-bottom:6px;
+
+}
+
+.info-text p{
+
+color:#cbd5e1;
+
+font-size:15px;
+
+}
+
+/*=====================================
+        SCROLL
+======================================*/
+
+.scroll-indicator{
+
+position:absolute;
+
+bottom:35px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:14px;
+
+letter-spacing:2px;
+
+color:#94a3b8;
+
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translate(-50%,0);
+
+}
+
+50%{
+
+transform:translate(-50%,10px);
+
+}
+
+}
+
+/*=====================================
+        RESPONSIVE
+======================================*/
+
+@media(max-width:992px){
+
+.contact-container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.hero-description{
+
+margin:auto auto 35px;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+.hero-title{
+
+font-size:48px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.hero-title{
+
+font-size:36px;
+
+}
+
+}
+/*=====================================
+        CONTACT FORM
+======================================*/
+
+.contact-section{
+
+padding:110px 8%;
+
+}
+
+.contact-wrapper{
+
+max-width:850px;
+
+margin:60px auto 0;
+
+}
+
+.contact-form{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+padding:45px;
+
+border-radius:25px;
+
+}
+
+.input-group{
+
+position:relative;
+
+margin-bottom:35px;
+
+}
+
+.input-group input,
+
+.input-group textarea{
+
+width:100%;
+
+padding:18px 20px;
+
+background:rgba(255,255,255,.04);
+
+border:1px solid rgba(255,255,255,.12);
+
+border-radius:14px;
+
+outline:none;
+
+color:#ffffff;
+
+font-size:16px;
+
+transition:.35s;
+
+resize:none;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+.input-group input:focus,
+
+.input-group textarea:focus{
+
+border-color:#00d4ff;
+
+box-shadow:0 0 15px rgba(0,212,255,.15);
+
+}
+
+.input-group label{
+
+position:absolute;
+
+left:18px;
+
+top:18px;
+
+color:#94a3b8;
+
+pointer-events:none;
+
+transition:.3s;
+
+background:#0f172a;
+
+padding:0 6px;
+
+}
+
+.input-group input:focus+label,
+
+.input-group input:valid+label,
+
+.input-group textarea:focus+label,
+
+.input-group textarea:valid+label{
+
+top:-10px;
+
+left:15px;
+
+font-size:13px;
+
+color:#00d4ff;
+
+}
+
+.send-btn{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:14px;
+
+background:linear-gradient(90deg,#00d4ff,#7c3aed);
+
+color:#fff;
+
+font-size:17px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.send-btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 12px 30px rgba(0,212,255,.25);
+
+}
+
+@media(max-width:768px){
+
+.contact-form{
+
+padding:30px 20px;
+
+}
+
+}
+
+/*=====================================
+      CONTACT INFO
+======================================*/
+
+.contact-info-section{
+
+padding:110px 8%;
+
+}
+
+.contact-info-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:30px;
+
+margin-top:60px;
+
+}
+
+.contact-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+padding:35px;
+
+border-radius:22px;
+
+text-align:center;
+
+transition:.4s;
+
+}
+
+.contact-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 20px 40px rgba(0,212,255,.15);
+
+}
+
+.contact-icon{
+
+width:70px;
+
+height:70px;
+
+margin:auto;
+
+margin-bottom:20px;
+
+border-radius:50%;
+
+background:linear-gradient(135deg,#00d4ff,#7c3aed);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:30px;
+
+}
+
+.contact-card h3{
+
+margin-bottom:15px;
+
+font-size:24px;
+
+}
+
+.contact-card p{
+
+color:#cbd5e1;
+
+line-height:1.8;
+
+}
+
+/*=====================================
+      SOCIAL
+======================================*/
+
+.social-section{
+
+padding:110px 8%;
+
+}
+
+.social-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+gap:30px;
+
+margin-top:60px;
+
+}
+
+.social-card{
+
+text-decoration:none;
+
+color:#fff;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:22px;
+
+padding:35px;
+
+text-align:center;
+
+backdrop-filter:blur(18px);
+
+transition:.4s;
+
+}
+
+.social-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 20px 40px rgba(0,212,255,.15);
+
+}
+
+.social-icon{
+
+font-size:42px;
+
+margin-bottom:20px;
+
+}
+
+.social-card h3{
+
+margin-bottom:12px;
+
+}
+
+.social-card p{
+
+color:#cbd5e1;
+
+}
+
+/*=====================================
+      NOTIFICATION
+======================================*/
+
+.notification{
+
+position:fixed;
+
+top:30px;
+
+right:30px;
+
+padding:18px 30px;
+
+border-radius:12px;
+
+font-size:15px;
+
+font-weight:600;
+
+color:#fff;
+
+transform:translateX(400px);
+
+transition:.4s;
+
+z-index:9999;
+
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+.notification.show{
+
+transform:translateX(0);
+
+}
+
+.notification.success{
+
+background:#10b981;
+
+}
+
+.notification.error{
+
+background:#ef4444;
+
+}
+</style>
+
+<section class="contact-hero">
+
+<div class="contact-container">
+
+<div class="hero-left">
+
+<div class="hero-tag">
+
+CONTACT
+
+</div>
+
+<h1 class="hero-title">
+
+Let's <span>Connect</span> & Build Something Amazing
+
+</h1>
+
+<p class="hero-description">
+
+Thank you for visiting my portfolio. If you have a job opportunity,
+internship, freelance project, or simply want to connect, I'd be happy
+to hear from you. Feel free to reach out, and I'll respond as soon as
+possible.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#contact-form" class="btn btn-primary">
+
+Send Message
+
+</a>
+
+<a href="{% static 'resume/resume.pdf' %}" download class="btn btn-outline">
+
+Download Resume
+
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="quick-contact">
+
+<h3>
+
+Quick Contact
+
+</h3>
+
+<div class="info-box">
+
+<div class="info-icon">
+
+📧
+
+</div>
+
+<div class="info-text">
+
+<h4>Email</h4>
+
+<p>sahebanisha7@gmail.com</p>
+
+</div>
+
+</div>
+
+<div class="info-box">
+
+<div class="info-icon">
+
+📱
+
+</div>
+
+<div class="info-text">
+
+<h4>Phone</h4>
+
+<p>+91 80931 03695</p>
+
+</div>
+
+</div>
+
+<div class="info-box">
+
+<div class="info-icon">
+
+📍
+
+</div>
+
+<div class="info-text">
+
+<h4>Location</h4>
+
+<p>Bhubaneswar, Odisha, India</p>
+
+</div>
+
+</div>
+
+<div class="info-box">
+
+<div class="info-icon">
+
+💼
+
+</div>
+
+<div class="info-text">
+
+<h4>Status</h4>
+
+<p>Available for Opportunities</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="scroll-indicator">
+
+SCROLL ↓
+
+</div>
+
+</section>
+
+<!--=====================================
+        CONTACT FORM
+======================================-->
+
+<section class="contact-section" id="contact-form">
+
+    <div class="section-heading">
+
+        <span>GET IN TOUCH</span>
+
+        <h2>Send Me a Message</h2>
+
+        <p>
+
+            Have a project, internship opportunity, or job opening?
+            Fill out the form below and I'll get back to you as soon as possible.
+
+        </p>
+
+    </div>
+
+    <div class="contact-wrapper">
+
+        <form class="contact-form" method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <input type="text" name="name" required>
+
+                <label>Full Name</label>
+
+            </div>
+
+            <div class="input-group">
+
+                <input type="email" name="email" required>
+
+                <label>Email Address</label>
+
+            </div>
+
+            <div class="input-group">
+
+                <input type="text" name="subject" required>
+
+                <label>Subject</label>
+
+            </div>
+
+            <div class="input-group">
+
+                <textarea name="message" rows="6" required></textarea>
+
+                <label>Message</label>
+
+            </div>
+
+            <button type="submit" class="send-btn">
+
+                Send Message →
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<!--=====================================
+        CONTACT INFORMATION
+======================================-->
+
+<section class="contact-info-section">
+
+    <div class="section-heading">
+
+        <span>CONTACT DETAILS</span>
+
+        <h2>Let's Stay Connected</h2>
+
+        <p>
+
+            Whether you have a job opportunity, internship, freelance project,
+            or simply want to connect, feel free to reach out through any of
+            the platforms below.
+
+        </p>
+
+    </div>
+
+    <div class="contact-info-grid">
+
+        <!-- Email -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+
+                📧
+
+            </div>
+
+            <h3>Email</h3>
+
+            <p>
+
+                sahebanisha7@gmail.com
+
+            </p>
+
+        </div>
+
+        <!-- Phone -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+
+                📱
+
+            </div>
+
+            <h3>Phone</h3>
+
+            <p>
+
+                +91 80931 03695
+
+            </p>
+
+        </div>
+
+        <!-- Location -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+
+                📍
+
+            </div>
+
+            <h3>Location</h3>
+
+            <p>
+
+                Bhubaneswar, Odisha, India
+
+            </p>
+
+        </div>
+
+        <!-- Availability -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+
+                💼
+
+            </div>
+
+            <h3>Availability</h3>
+
+            <p>
+
+                Open to Full-Time Opportunities
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=====================================
+        SOCIAL MEDIA
+======================================-->
+
+<section class="social-section">
+
+    <div class="section-heading">
+
+        <span>FOLLOW ME</span>
+
+        <h2>Connect on Social Media</h2>
+
+    </div>
+
+    <div class="social-grid">
+
+        <a href="https://github.com/yourusername" target="_blank" class="social-card">
+
+            <div class="social-icon">🐙</div>
+
+            <h3>GitHub</h3>
+
+            <p>View My Projects</p>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/sahebanisha" target="_blank" class="social-card">
+
+            <div class="social-icon">💼</div>
+
+            <h3>LinkedIn</h3>
+
+            <p>Professional Network</p>
+
+        </a>
+
+        <a href="mailto:sahebanisha7@gmail.com" class="social-card">
+
+            <div class="social-icon">✉️</div>
+
+            <h3>Email</h3>
+
+            <p>Send Me an Email</p>
+
+        </a>
+
+    </div>
+
+</section>
+
+<script>
+
+const form=document.querySelector(".contact-form");
+
+form.addEventListener("submit",function(e){
+
+const name=form.querySelector("input[name='name']").value.trim();
+
+const email=form.querySelector("input[name='email']").value.trim();
+
+const subject=form.querySelector("input[name='subject']").value.trim();
+
+const message=form.querySelector("textarea").value.trim();
+
+if(name===""||email===""||subject===""||message===""){
+
+e.preventDefault();
+
+alert("Please fill in all fields.");
+
+return;
+
+}
+
+const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!emailPattern.test(email)){
+
+e.preventDefault();
+
+alert("Please enter a valid email address.");
+
+}
+
+});
+
+/*=====================================
+      SCROLL REVEAL ANIMATION
+======================================*/
+
+const revealElements = document.querySelectorAll(
+'.contact-form,.contact-card,.social-card'
+);
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+
+entry.target.style.transform="translateY(0)";
+
+}
+
+});
+
+},{
+threshold:.15
+});
+
+revealElements.forEach(el=>{
+
+el.style.opacity="0";
+
+el.style.transform="translateY(60px)";
+
+el.style.transition=".8s ease";
+
+observer.observe(el);
+
+});
+
+
+/*=====================================
+        CONTACT FORM VALIDATION
+======================================*/
+
+const contactForm=document.querySelector(".contact-form");
+
+contactForm.addEventListener("submit",function(e){
+
+const name=this.querySelector("input[name='name']").value.trim();
+
+const email=this.querySelector("input[name='email']").value.trim();
+
+const subject=this.querySelector("input[name='subject']").value.trim();
+
+const message=this.querySelector("textarea").value.trim();
+
+if(name==="" || email==="" || subject==="" || message===""){
+
+e.preventDefault();
+
+showNotification("Please fill in all fields.","error");
+
+return;
+
+}
+
+const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!emailRegex.test(email)){
+
+e.preventDefault();
+
+showNotification("Please enter a valid email address.","error");
+
+return;
+
+}
+
+showNotification("Message sent successfully!","success");
+
+});
+
+
+/*=====================================
+      SUCCESS NOTIFICATION
+======================================*/
+
+function showNotification(message,type){
+
+const notification=document.createElement("div");
+
+notification.className="notification "+type;
+
+notification.innerHTML=message;
+
+document.body.appendChild(notification);
+
+setTimeout(()=>{
+
+notification.classList.add("show");
+
+},100);
+
+setTimeout(()=>{
+
+notification.classList.remove("show");
+
+setTimeout(()=>{
+
+notification.remove();
+
+},300);
+
+},3000);
+
+}
+</script>
+{% endblock %}

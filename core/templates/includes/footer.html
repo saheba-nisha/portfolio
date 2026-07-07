@@ -1,0 +1,345 @@
+<footer>
+
+<style>
+
+footer{
+
+    margin-top:100px;
+
+    padding:70px 8% 25px;
+
+    background:rgba(255,255,255,.04);
+
+    backdrop-filter:blur(18px);
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+.footer-container{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr 1fr;
+
+    gap:50px;
+
+}
+
+.footer-logo{
+
+    font-family:'Outfit',sans-serif;
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:#fff;
+
+    margin-bottom:20px;
+
+}
+
+.footer-logo span{
+
+    color:#00D4FF;
+
+}
+
+.footer-about p{
+
+    color:#cbd5e1;
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+
+}
+
+.footer-title{
+
+    font-size:20px;
+
+    margin-bottom:20px;
+
+    color:#fff;
+
+}
+
+.footer-links{
+
+    list-style:none;
+
+}
+
+.footer-links li{
+
+    margin-bottom:12px;
+
+}
+
+.footer-links a{
+
+    color:#cbd5e1;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.footer-links a:hover{
+
+    color:#00D4FF;
+
+    padding-left:6px;
+
+}
+
+.contact-info{
+
+    color:#cbd5e1;
+
+    line-height:2;
+
+}
+
+.contact-info i{
+
+    color:#00D4FF;
+
+    margin-right:10px;
+
+}
+
+.social-icons{
+
+    margin-top:25px;
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.social-icons a{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:rgba(255,255,255,.08);
+
+    transition:.4s;
+
+}
+
+.social-icons a:hover{
+
+    background:linear-gradient(135deg,#00D4FF,#7C3AED);
+
+    transform:translateY(-6px);
+
+}
+
+.footer-bottom{
+
+    margin-top:50px;
+
+    padding-top:20px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    color:#94a3b8;
+
+    flex-wrap:wrap;
+
+}
+
+.top-btn{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#00D4FF,#7C3AED);
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.4s;
+
+}
+
+.top-btn:hover{
+
+    transform:translateY(-6px);
+
+}
+
+@media(max-width:900px){
+
+.footer-container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.social-icons{
+
+justify-content:center;
+
+}
+
+.footer-bottom{
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+}
+
+</style>
+
+<div class="footer-container">
+
+<div class="footer-about">
+
+<div class="footer-logo">
+
+Saheba<span>.</span>
+
+</div>
+
+<p>
+
+Motivated MCA student and Full Stack Python Developer passionate about building modern, responsive and user-friendly web applications using Python, Django, HTML, CSS.
+
+</p>
+
+<div class="social-icons">
+
+<a href="https://linkedin.com/in/sahebanisha" target="_blank">
+<i class="fab fa-linkedin-in"></i>
+</a>
+
+<a href="mailto:sahebanisha7@gmail.com">
+<i class="fas fa-envelope"></i>
+</a>
+
+<a href="#">
+<i class="fab fa-github"></i>
+</a>
+
+</div>
+
+</div>
+
+<div>
+
+<h3 class="footer-title">Quick Links</h3>
+
+<ul class="footer-links">
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/about/">About</a></li>
+
+<li><a href="/skills/">Skills</a></li>
+
+<li><a href="/projects/">Projects</a></li>
+
+<li><a href="/experience/">Experience</a></li>
+
+<li><a href="/contact/">Contact</a></li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h3 class="footer-title">Contact</h3>
+
+<div class="contact-info">
+
+<p><i class="fas fa-envelope"></i> sahebanisha7@gmail.com</p>
+
+<p><i class="fas fa-phone"></i> +91 8093103695</p>
+
+<p><i class="fas fa-location-dot"></i> Bhubaneswar, Odisha</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>
+
+© 2026 Saheba Nisha | All Rights Reserved.
+
+</p>
+
+<a href="#" class="top-btn">
+
+<i class="fas fa-arrow-up"></i>
+
+</a>
+
+</div>
+
+<script>
+
+const topBtn=document.querySelector(".top-btn");
+
+topBtn.addEventListener("click",function(e){
+
+e.preventDefault();
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+});
+
+</script>
+
+</footer>

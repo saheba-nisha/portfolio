@@ -1,0 +1,995 @@
+{% extends 'base.html' %}
+
+{% block title %}About | Saheba Nisha{% endblock %}
+
+{% block content %}
+
+<style>
+
+.about-hero{
+
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:60px;
+
+    padding:70px 8%;
+
+}
+
+.about-left{
+
+    flex:1;
+
+}
+
+.about-right{
+
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+
+}
+
+.tag{
+
+    display:inline-block;
+
+    padding:10px 25px;
+
+    border-radius:30px;
+
+    background:rgba(0,212,255,.12);
+
+    color:#00d4ff;
+
+    font-size:15px;
+
+    letter-spacing:2px;
+
+    margin-bottom:25px;
+
+}
+
+.about-title{
+
+    font-size:60px;
+
+    font-family:'Outfit',sans-serif;
+
+    line-height:1.2;
+
+    margin-bottom:25px;
+
+}
+
+.about-title span{
+
+    color:#00d4ff;
+
+}
+
+.about-text{
+
+    color:#cbd5e1;
+
+    line-height:2;
+
+    font-size:17px;
+
+    margin-bottom:22px;
+
+}
+
+.about-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-top:40px;
+
+}
+
+.about-card{
+
+    width:470px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.about-card::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:#00d4ff;
+
+    filter:blur(110px);
+
+    top:-80px;
+
+    right:-70px;
+
+    opacity:.25;
+
+}
+
+.about-card::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:#7c3aed;
+
+    filter:blur(120px);
+
+    left:-80px;
+
+    bottom:-80px;
+
+    opacity:.25;
+
+}
+
+.about-card h3{
+
+    font-size:30px;
+
+    margin-bottom:30px;
+
+}
+
+.info{
+
+    display:grid;
+
+    grid-template-columns:150px auto;
+
+    row-gap:18px;
+
+}
+
+.info strong{
+
+    color:#00d4ff;
+
+}
+
+.info span{
+
+    color:#cbd5e1;
+
+}
+
+.objective{
+
+    padding:100px 8%;
+
+}
+
+.section-title2{
+
+    text-align:center;
+
+    font-size:42px;
+
+    font-family:'Outfit',sans-serif;
+
+    margin-bottom:50px;
+
+}
+
+.section-title2 span{
+
+    color:#00d4ff;
+
+}
+
+.objective-box{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:45px;
+
+    transition:.4s;
+
+}
+
+.objective-box:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.objective-box p{
+
+    line-height:2;
+
+    color:#cbd5e1;
+
+    font-size:17px;
+
+}
+
+@media(max-width:1000px){
+
+.about-hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.about-card{
+
+width:100%;
+
+}
+
+.info{
+
+grid-template-columns:1fr;
+
+text-align:left;
+
+}
+
+.about-buttons{
+
+justify-content:center;
+
+}
+
+.about-title{
+
+font-size:45px;
+
+}
+
+}
+
+.strengths,
+.expertise,
+.choose,
+.hobbies{
+
+padding:100px 8%;
+
+}
+
+.strength-grid,
+.expertise-grid,
+.hobby-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+margin-top:50px;
+
+}
+
+.strength-card,
+.expert-card,
+.hobby-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+padding:35px;
+
+border-radius:20px;
+
+transition:.4s;
+
+text-align:center;
+
+}
+
+.strength-card:hover,
+.expert-card:hover,
+.hobby-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 10px 30px rgba(0,212,255,.15);
+
+}
+
+.strength-icon{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+}
+
+.strength-card h3,
+.expert-card h3{
+
+margin-bottom:15px;
+
+color:#00d4ff;
+
+}
+
+.expert-card p{
+
+line-height:2;
+
+color:#cbd5e1;
+
+}
+
+.choose-box{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:25px;
+
+margin-top:50px;
+
+}
+
+.choose-item{
+
+background:rgba(255,255,255,.05);
+
+padding:22px;
+
+border-radius:15px;
+
+font-size:18px;
+
+border-left:4px solid #00d4ff;
+
+transition:.3s;
+
+}
+
+.choose-item:hover{
+
+transform:translateX(10px);
+
+background:rgba(255,255,255,.08);
+
+}
+
+.hobby-card{
+
+font-size:20px;
+
+font-weight:600;
+
+cursor:pointer;
+
+}
+
+@media(max-width:768px){
+
+.choose-box{
+
+grid-template-columns:1fr;
+
+}
+
+}
+.highlights,
+.about-cta{
+
+padding:100px 8%;
+
+}
+
+.highlight-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:30px;
+
+margin-top:50px;
+
+}
+
+.highlight-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:20px;
+
+padding:40px;
+
+text-align:center;
+
+transition:.4s;
+
+}
+
+.highlight-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d4ff;
+
+box-shadow:0 15px 35px rgba(0,212,255,.15);
+
+}
+
+.highlight-card h1{
+
+font-size:52px;
+
+margin-bottom:15px;
+
+color:#00d4ff;
+
+font-family:'Outfit',sans-serif;
+
+}
+
+.highlight-card p{
+
+color:#cbd5e1;
+
+font-size:16px;
+
+}
+
+.about-cta{
+
+margin:100px 8%;
+
+text-align:center;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:25px;
+
+}
+
+.about-cta h2{
+
+font-size:46px;
+
+font-family:'Outfit',sans-serif;
+
+margin-bottom:20px;
+
+}
+
+.about-cta p{
+
+max-width:750px;
+
+margin:0 auto 35px;
+
+line-height:1.9;
+
+color:#cbd5e1;
+
+}
+
+.cta-buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+@media(max-width:768px){
+
+.about-cta h2{
+
+font-size:34px;
+
+}
+
+}
+</style>
+
+<section class="about-hero">
+
+<div class="about-left">
+
+<div class="tag">
+
+ABOUT ME
+
+</div>
+
+<h1 class="about-title">
+
+Building Modern Web Applications with <span>Python & Django</span>
+
+</h1>
+
+<p class="about-text">
+
+Hello! I'm <strong>Saheba Nisha</strong>, an enthusiastic MCA student and aspiring Python Full Stack Developer. I enjoy creating modern, responsive, secure and user-friendly web applications using Python, Django, HTML, CSS, and SQL.
+
+</p>
+
+<p class="about-text">
+
+My passion lies in solving real-world problems through clean architecture, efficient backend development and attractive frontend design. I continuously improve my skills by building practical projects and learning industry-standard technologies.
+
+</p>
+
+<div class="about-buttons">
+
+<a href="{% url 'projects' %}" class="btn btn-primary">
+
+View Projects
+
+</a>
+
+<a href="{% url 'contact' %}" class="btn btn-outline">
+
+Contact Me
+
+</a>
+
+</div>
+
+</div>
+
+<div class="about-right">
+
+<div class="about-card">
+
+<h3>Personal Information</h3>
+
+<div class="info">
+
+<strong>Name</strong>
+
+<span>Saheba Nisha</span>
+
+<strong>Role</strong>
+
+<span>Python Full Stack Developer</span>
+
+<strong>Qualification</strong>
+
+<span>Master of Computer Applications (MCA)</span>
+
+<strong>Location</strong>
+
+<span>Bhubaneswar, Odisha</span>
+
+<strong>Email</strong>
+
+<span>sahebanisha7@gmail.com</span>
+
+<strong>Languages</strong>
+
+<span>English • Hindi • Odia</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="objective">
+
+<h2 class="section-title2">
+
+Career <span>Objective</span>
+
+</h2>
+
+<div class="objective-box">
+
+<p>
+
+I aspire to become a skilled Full Stack Python Developer by applying my academic knowledge and practical experience to real-world software development. My goal is to contribute to innovative projects, continuously learn emerging technologies, and develop scalable, secure, and user-friendly web applications that create meaningful impact. I enjoy working in collaborative environments where I can grow professionally while delivering high-quality solutions.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= STRENGTHS ================= -->
+
+<section class="strengths">
+
+<h2 class="section-title2">
+
+My <span>Strengths</span>
+
+</h2>
+
+<div class="strength-grid">
+
+<div class="strength-card">
+
+<div class="strength-icon">💡</div>
+
+<h3>Problem Solving</h3>
+
+<p>
+I enjoy analyzing complex problems and developing efficient, scalable, and practical software solutions.
+</p>
+
+</div>
+
+<div class="strength-card">
+
+<div class="strength-icon">⚡</div>
+
+<h3>Quick Learner</h3>
+
+<p>
+I continuously learn modern technologies and adapt quickly to new frameworks and development environments.
+</p>
+
+</div>
+
+<div class="strength-card">
+
+<div class="strength-icon">🤝</div>
+
+<h3>Team Collaboration</h3>
+
+<p>
+I enjoy working with teams, sharing ideas, and building projects through effective communication.
+</p>
+
+</div>
+
+<div class="strength-card">
+
+<div class="strength-icon">🚀</div>
+
+<h3>Self Motivated</h3>
+
+<p>
+Passionate about learning, building projects, and improving my development skills every day.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= EXPERTISE ================= -->
+
+<section class="expertise">
+
+<h2 class="section-title2">
+
+Technical <span>Expertise</span>
+
+</h2>
+
+<div class="expertise-grid">
+
+<div class="expert-card">
+
+<h3>Frontend</h3>
+
+<p>
+
+HTML5<br>
+CSS3<br>
+Bootstrap<br>
+
+</p>
+
+</div>
+
+<div class="expert-card">
+
+<h3>Backend</h3>
+
+<p>
+
+Python<br>
+Django<br>
+REST API<br>
+Authentication<br>
+CRUD Operations
+
+</p>
+
+</div>
+
+<div class="expert-card">
+
+<h3>Database</h3>
+
+<p>
+
+SQLite<br>
+MySQL<br>
+Oracle<br>
+
+</p>
+
+</div>
+
+<div class="expert-card">
+
+<h3>Tools</h3>
+
+<p>
+
+Git<br>
+GitHub<br>
+VS Code<br>
+Xampp
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= WHY CHOOSE ME ================= -->
+
+<section class="choose">
+
+<h2 class="section-title2">
+
+Why <span>Choose Me?</span>
+
+</h2>
+
+<div class="choose-box">
+
+<div class="choose-item">
+
+✅ Passionate about Full Stack Development
+
+</div>
+
+<div class="choose-item">
+
+✅ Strong understanding of Django Framework
+
+</div>
+
+<div class="choose-item">
+
+✅ Clean & Maintainable Coding Practices
+
+</div>
+
+<div class="choose-item">
+
+✅ Responsive Website Development
+
+</div>
+
+<div class="choose-item">
+
+✅ Excellent Communication Skills
+
+</div>
+
+<div class="choose-item">
+
+✅ Fast Learner & Team Player
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= HOBBIES ================= -->
+
+<section class="hobbies">
+
+<h2 class="section-title2">
+
+Hobbies & <span>Interests</span>
+
+</h2>
+
+<div class="hobby-grid">
+
+
+<div class="hobby-card">📚 Reading Tech Blogs</div>
+
+<div class="hobby-card">🎨 UI Design</div>
+
+<div class="hobby-card">🌍 Learning New Technologies</div>
+
+<div class="hobby-card">🎵 Music</div>
+
+<div class="hobby-card">🏸 Badminton</div>
+
+</div>
+
+</section>
+
+<!-- ================= PERSONAL HIGHLIGHTS ================= -->
+
+<section class="highlights">
+
+    <h2 class="section-title2">
+
+        Personal <span>Highlights</span>
+
+    </h2>
+
+    <div class="highlight-grid">
+
+        <div class="highlight-card">
+
+            <h1>4+</h1>
+
+            <p>Academic Projects Completed</p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <h1>10+</h1>
+
+            <p>Technologies Explored</p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <h1>1</h1>
+
+            <p>Professional Internship</p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <h1>100%</h1>
+
+            <p>Passion for Learning</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CTA ================= -->
+
+<section class="about-cta">
+
+    <h2>
+
+        Let's Build Something Amazing Together
+
+    </h2>
+
+    <p>
+
+        I am actively seeking opportunities where I can contribute my technical skills, learn from experienced professionals, and grow as a Full Stack Python Developer.
+
+    </p>
+
+    <div class="cta-buttons">
+
+        <a href="{% url 'hire_me' %}" class="btn">
+    Hire Me
+</a>
+
+        <a href="{% url 'projects' %}" class="btn btn-outline">
+
+            View Projects
+
+        </a>
+
+    </div>
+
+</section>
+
+<script>
+
+const revealItems=document.querySelectorAll(
+'.strength-card,.expert-card,.choose-item,.hobby-card,.highlight-card,.objective-box,.about-card'
+);
+
+function revealAnimation(){
+
+const trigger=window.innerHeight-100;
+
+revealItems.forEach(item=>{
+
+const top=item.getBoundingClientRect().top;
+
+if(top<trigger){
+
+item.style.opacity="1";
+item.style.transform="translateY(0px)";
+
+}
+
+});
+
+}
+
+revealItems.forEach(item=>{
+
+item.style.opacity="0";
+item.style.transform="translateY(60px)";
+item.style.transition="all .8s ease";
+
+});
+
+window.addEventListener("scroll",revealAnimation);
+
+revealAnimation();
+
+</script>
+
+{% endblock %}

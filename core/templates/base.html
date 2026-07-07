@@ -1,0 +1,314 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Saheba Nisha | Python Full Stack Developer{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+
+    --bg:#09090b;
+    --card:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.12);
+
+    --primary:#00D4FF;
+    --secondary:#7C3AED;
+    --pink:#FF4ECD;
+
+    --text:#ffffff;
+    --light:#cbd5e1;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(var(--primary),var(--pink));
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+}
+
+/* Loader */
+
+#loader{
+
+    position:fixed;
+    inset:0;
+    background:#09090b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+    transition:.7s;
+}
+
+.loader-circle{
+
+    width:70px;
+    height:70px;
+    border:5px solid rgba(255,255,255,.08);
+    border-top:5px solid var(--primary);
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* Progress */
+
+#progress{
+
+    position:fixed;
+    top:0;
+    left:0;
+    width:0%;
+    height:4px;
+    background:linear-gradient(90deg,var(--primary),var(--pink));
+    z-index:99999;
+}
+
+/* Background */
+
+.background{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.blob{
+
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.35;
+    animation:float 10s infinite ease-in-out;
+}
+
+.one{
+
+    width:350px;
+    height:350px;
+    background:#00D4FF;
+    top:-120px;
+    left:-120px;
+}
+
+.two{
+
+    width:350px;
+    height:350px;
+    background:#7C3AED;
+    bottom:-120px;
+    right:-120px;
+}
+
+.three{
+
+    width:280px;
+    height:280px;
+    background:#FF4ECD;
+    top:40%;
+    left:50%;
+}
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-40px);
+
+}
+
+}
+
+/* Main */
+
+main{
+
+    min-height:100vh;
+}
+
+/* Glass */
+
+.glass{
+
+background:var(--card);
+border:1px solid var(--border);
+backdrop-filter:blur(18px);
+border-radius:18px;
+
+}
+
+/* Section */
+
+section{
+
+padding:90px 8%;
+
+}
+
+/* Titles */
+
+.section-title{
+    font-family:'Outfit', sans-serif;
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:18px;
+
+    background:linear-gradient(90deg,#00D4FF,#FF4ECD);
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+}
+
+p{
+
+color:var(--light);
+line-height:1.8;
+
+}
+
+.btn{
+
+display:inline-block;
+padding:14px 35px;
+margin-top:20px;
+
+background:linear-gradient(135deg,var(--primary),var(--pink));
+
+border-radius:40px;
+
+color:white;
+
+text-decoration:none;
+
+transition:.4s;
+
+font-weight:600;
+
+}
+
+.btn:hover{
+
+transform:translateY(-6px);
+box-shadow:0 15px 40px rgba(0,212,255,.3);
+
+}
+
+    </style>
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+<div id="loader">
+<div class="loader-circle"></div>
+</div>
+
+<div id="progress"></div>
+
+<div class="background">
+
+<div class="blob one"></div>
+<div class="blob two"></div>
+<div class="blob three"></div>
+
+</div>
+
+{% include 'includes/header.html' %}
+
+<main style="padding-top:120px;">
+
+{% block content %}
+{% endblock %}
+
+</main>
+
+{% include 'includes/footer.html' %}
+
+<script>
+
+window.addEventListener("load",()=>{
+
+document.getElementById("loader").style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.display="none";
+
+},700);
+
+});
+
+window.addEventListener("scroll",()=>{
+
+let scrollTop=document.documentElement.scrollTop;
+
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+
+let percent=(scrollTop/height)*100;
+
+document.getElementById("progress").style.width=percent+"%";
+
+});
+
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>
